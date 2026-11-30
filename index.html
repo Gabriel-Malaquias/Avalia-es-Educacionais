@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Avaliação 4º Bimestre - Desenvolvimento de Sistemas</title>
+    <title>Avaliação 4º Bimestre - Desenvolvimento de Sistemas (20 Questões)</title>
     <style>
         :root {
             --primary: #0f172a;
@@ -29,7 +29,8 @@
             background-color: var(--bg);
             color: var(--text);
             line-height: 1.6;
-            user-select: none; /* Impede seleção de texto para dificultar cópia */
+            user-select: none;
+            -webkit-user-select: none;
         }
 
         /* Barra Superior Fixa */
@@ -98,7 +99,7 @@
         /* Cabeçalho Institucional */
         .header-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 12px;
             border-bottom: 2px solid var(--primary);
             padding-bottom: 16px;
@@ -386,15 +387,15 @@
             <div class="card question-card">
                 <div class="question-header">QUESTÃO 01</div>
                 <div class="question-text">
-                    Um programador está desenvolvendo um módulo de automação para uma estufa agrícola em linguagem C. Para que o programa possa ser compilado e executado pelo sistema operacional, é obrigatório definir o ponto de entrada principal do código.<br><br>
-                    Qual é a assinatura correta dessa função principal em C?
+                    Um programador está desenvolvendo um módulo de controle de caixa bancário em linguagem C. Para que o sistema seja executado pelo sistema operacional, é obrigatório definir o ponto de entrada padrão do programa.<br><br>
+                    Qual é a assinatura correta dessa função principal?
                 </div>
                 <div class="options">
-                    <label class="option-label"><input type="radio" name="Q01" value="A" required> <span><strong>A)</strong> <code>void iniciarPrograma() { ... }</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q01" value="B"> <span><strong>B)</strong> <code>public static void main(String[] args) { ... }</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q01" value="C"> <span><strong>C)</strong> <code>int main() { ... return 0; }</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q01" value="D"> <span><strong>D)</strong> <code>program EstufaAgricola() { ... }</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q01" value="E"> <span><strong>E)</strong> <code>execute main() { ... }</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q01" value="A" required> <span><strong>A)</strong> <code>int main() { ... return 0; }</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q01" value="B"> <span><strong>B)</strong> <code>void startSystem() { ... }</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q01" value="C"> <span><strong>C)</strong> <code>program CaixaBancario() { ... }</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q01" value="D"> <span><strong>D)</strong> <code>execute main() { ... }</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q01" value="E"> <span><strong>E)</strong> <code>public static void main() { ... }</code></span></label>
                 </div>
             </div>
 
@@ -402,15 +403,15 @@
             <div class="card question-card">
                 <div class="question-header">QUESTÃO 02</div>
                 <div class="question-text">
-                    Em um sistema de controle de acervo de uma biblioteca em C, o operador precisa digitar a quantidade de livros a serem emprestados (um valor inteiro) via teclado.<br><br>
-                    Qual instrução realiza a leitura correta e salva o valor na variável <code>quantidade</code>?
+                    Durante a criação de um sistema de estoque em C, o usuário precisa digitar o código identificador de um produto (número inteiro) pelo teclado.<br><br>
+                    Qual instrução realiza a leitura correta e salva o valor na variável <code>codigo</code>?
                 </div>
                 <div class="options">
-                    <label class="option-label"><input type="radio" name="Q02" value="A" required> <span><strong>A)</strong> <code>scanf("%d", &amp;quantidade);</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q02" value="B"> <span><strong>B)</strong> <code>printf("%d", quantidade);</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q02" value="C"> <span><strong>C)</strong> <code>scanf("%f", quantidade);</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q02" value="D"> <span><strong>D)</strong> <code>cin &gt;&gt; quantidade;</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q02" value="E"> <span><strong>E)</strong> <code>read_integer(&amp;quantidade);</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q02" value="A" required> <span><strong>A)</strong> <code>printf("%d", codigo);</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q02" value="B"> <span><strong>B)</strong> <code>scanf("%f", codigo);</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q02" value="C"> <span><strong>C)</strong> <code>cin &gt;&gt; codigo;</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q02" value="D"> <span><strong>D)</strong> <code>scanf("%d", &amp;codigo);</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q02" value="E"> <span><strong>E)</strong> <code>read("%d", &amp;codigo);</code></span></label>
                 </div>
             </div>
 
@@ -418,16 +419,16 @@
             <div class="card question-card">
                 <div class="question-header">QUESTÃO 03</div>
                 <div class="question-text">
-                    Em um algoritmo para gerenciar a distribuição de estudantes em laboratórios de informática, aplicou-se a seguinte operação aritmética em C:
-                    <pre class="code-block"><span class="code-keyword">int</span> resultado = <span class="code-number">38</span> % <span class="code-number">6</span>;</pre>
+                    Em um algoritmo para verificar a distribuição de itens em pacotes, foi aplicada a seguinte operação matemática em C:
+                    <pre class="code-block"><span class="code-keyword">int</span> resultado = <span class="code-number">45</span> % <span class="code-number">7</span>;</pre>
                     Qual será o valor final armazenado na variável <code>resultado</code>?
                 </div>
                 <div class="options">
                     <label class="option-label"><input type="radio" name="Q03" value="A" required> <span><strong>A)</strong> 6</span></label>
                     <label class="option-label"><input type="radio" name="Q03" value="B"> <span><strong>B)</strong> 0</span></label>
                     <label class="option-label"><input type="radio" name="Q03" value="C"> <span><strong>C)</strong> 3</span></label>
-                    <label class="option-label"><input type="radio" name="Q03" value="D"> <span><strong>D)</strong> 6.33</span></label>
-                    <label class="option-label"><input type="radio" name="Q03" value="E"> <span><strong>E)</strong> 2</span></label>
+                    <label class="option-label"><input type="radio" name="Q03" value="D"> <span><strong>D)</strong> 6.42</span></label>
+                    <label class="option-label"><input type="radio" name="Q03" value="E"> <span><strong>E)</strong> 5</span></label>
                 </div>
             </div>
 
@@ -435,21 +436,21 @@
             <div class="card question-card">
                 <div class="question-header">QUESTÃO 04</div>
                 <div class="question-text">
-                    Um sistema de monitoramento para uma câmara fria utiliza um código em C para validar a temperatura atual de armazenamento. Considere o trecho abaixo:
-                    <pre class="code-block"><span class="code-keyword">int</span> temp = <span class="code-number">-2</span>;
-<span class="code-keyword">if</span> (temp &gt;= <span class="code-number">0</span>) {
-    <span class="code-func">printf</span>(<span class="code-string">"Temperatura Ok"</span>);
+                    Um parque de diversões utiliza um sistema em C para validar a entrada de visitantes em uma montanha-russa. Considere o código abaixo:
+                    <pre class="code-block"><span class="code-keyword">int</span> idade = <span class="code-number">15</span>;
+<span class="code-keyword">if</span> (idade &gt;= <span class="code-number">16</span>) {
+    <span class="code-func">printf</span>(<span class="code-string">"Acesso Permitido"</span>);
 } <span class="code-keyword">else</span> {
-    <span class="code-func">printf</span>(<span class="code-string">"Alerta de Congelamento"</span>);
+    <span class="code-func">printf</span>(<span class="code-string">"Acesso Negado"</span>);
 }</pre>
-                    Qual mensagem será exibida na tela?
+                    Qual mensagem será exibida no monitor?
                 </div>
                 <div class="options">
-                    <label class="option-label"><input type="radio" name="Q04" value="A" required> <span><strong>A)</strong> Temperatura Ok</span></label>
-                    <label class="option-label"><input type="radio" name="Q04" value="B"> <span><strong>B)</strong> Alerta de Congelamento</span></label>
-                    <label class="option-label"><input type="radio" name="Q04" value="C"> <span><strong>C)</strong> Temperatura Ok Alerta de Congelamento</span></label>
-                    <label class="option-label"><input type="radio" name="Q04" value="D"> <span><strong>D)</strong> Erro de execução</span></label>
-                    <label class="option-label"><input type="radio" name="Q04" value="E"> <span><strong>E)</strong> Nenhuma mensagem</span></label>
+                    <label class="option-label"><input type="radio" name="Q04" value="A" required> <span><strong>A)</strong> Acesso Permitido</span></label>
+                    <label class="option-label"><input type="radio" name="Q04" value="B"> <span><strong>B)</strong> Acesso Permitido Acesso Negado</span></label>
+                    <label class="option-label"><input type="radio" name="Q04" value="C"> <span><strong>C)</strong> Erro de execução</span></label>
+                    <label class="option-label"><input type="radio" name="Q04" value="D"> <span><strong>D)</strong> Nenhuma mensagem</span></label>
+                    <label class="option-label"><input type="radio" name="Q04" value="E"> <span><strong>E)</strong> Acesso Negado</span></label>
                 </div>
             </div>
 
@@ -457,22 +458,22 @@
             <div class="card question-card">
                 <div class="question-header">QUESTÃO 05</div>
                 <div class="question-text">
-                    Um sistema de avaliação acadêmica de um curso de robótica classifica o desempenho dos alunos com base na nota final obtida. Analise o trecho a seguir:
-                    <pre class="code-block"><span class="code-keyword">int</span> nota = <span class="code-number">85</span>;
-<span class="code-keyword">if</span> (nota &gt;= <span class="code-number">90</span>) {
-    <span class="code-func">printf</span>(<span class="code-string">"CONCEITO A"</span>);
-} <span class="code-keyword">else if</span> (nota &gt;= <span class="code-number">70</span>) {
-    <span class="code-func">printf</span>(<span class="code-string">"CONCEITO B"</span>);
+                    Um programa de fidelidade de um posto de combustíveis classifica os clientes de acordo com os pontos acumulados. Analise o trecho a seguir:
+                    <pre class="code-block"><span class="code-keyword">int</span> pontos = <span class="code-number">750</span>;
+<span class="code-keyword">if</span> (pontos &gt;= <span class="code-number">1000</span>) {
+    <span class="code-func">printf</span>(<span class="code-string">"VIP"</span>);
+} <span class="code-keyword">else if</span> (pontos &gt;= <span class="code-number">500</span>) {
+    <span class="code-func">printf</span>(<span class="code-string">"GOLD"</span>);
 } <span class="code-keyword">else</span> {
-    <span class="code-func">printf</span>(<span class="code-string">"CONCEITO C"</span>);
+    <span class="code-func">printf</span>(<span class="code-string">"SILVER"</span>);
 }</pre>
-                    Qual conceito será atribuído e impresso na tela?
+                    Qual categoria será atribuída e impressa na tela?
                 </div>
                 <div class="options">
-                    <label class="option-label"><input type="radio" name="Q05" value="A" required> <span><strong>A)</strong> CONCEITO A</span></label>
-                    <label class="option-label"><input type="radio" name="Q05" value="B"> <span><strong>B)</strong> CONCEITO C</span></label>
-                    <label class="option-label"><input type="radio" name="Q05" value="C"> <span><strong>C)</strong> CONCEITO A CONCEITO B</span></label>
-                    <label class="option-label"><input type="radio" name="Q05" value="D"> <span><strong>D)</strong> CONCEITO B</span></label>
+                    <label class="option-label"><input type="radio" name="Q05" value="A" required> <span><strong>A)</strong> VIP</span></label>
+                    <label class="option-label"><input type="radio" name="Q05" value="B"> <span><strong>B)</strong> GOLD</span></label>
+                    <label class="option-label"><input type="radio" name="Q05" value="C"> <span><strong>C)</strong> SILVER</span></label>
+                    <label class="option-label"><input type="radio" name="Q05" value="D"> <span><strong>D)</strong> VIPGOLD</span></label>
                     <label class="option-label"><input type="radio" name="Q05" value="E"> <span><strong>E)</strong> Nenhuma das alternativas</span></label>
                 </div>
             </div>
@@ -481,15 +482,15 @@
             <div class="card question-card">
                 <div class="question-header">QUESTÃO 06</div>
                 <div class="question-text">
-                    O sistema de controle de acesso de uma academia só libera a catraca se o aluno tiver idade maior ou igual a 18 anos <strong>E</strong> atestado médico válido (representado por <code>atestado == 1</code>).<br><br>
-                    Considerando <code>idade = 22</code> e <code>atestado = 1</code>, qual das expressões condicionais em C retornará verdadeiro (1)?
+                    Uma instituição financeira aprova empréstimos apenas se o cliente possuir renda mensal maior ou igual a R$ 3.000,00 <strong>E</strong> pontuação de crédito (score) acima de 700. Considerando <code>renda = 3500.0</code> e <code>score = 720</code>.<br><br>
+                    Qual das expressões condicionais em C retornará verdadeiro (1)?
                 </div>
                 <div class="options">
-                    <label class="option-label"><input type="radio" name="Q06" value="A" required> <span><strong>A)</strong> <code>(idade &lt; 18 || atestado == 0)</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q06" value="B"> <span><strong>B)</strong> <code>!(idade &gt;= 18)</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q06" value="C"> <span><strong>C)</strong> <code>(idade &gt;= 18 &amp;&amp; atestado == 1)</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q06" value="D"> <span><strong>D)</strong> <code>(idade == 18 &amp;&amp; atestado == 0)</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q06" value="E"> <span><strong>E)</strong> <code>(idade &gt; 30 || atestado == 2)</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q06" value="A" required> <span><strong>A)</strong> <code>(renda &gt;= 3000.0 &amp;&amp; score &gt; 700)</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q06" value="B"> <span><strong>B)</strong> <code>(renda &lt; 3000.0 || score &lt; 700)</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q06" value="C"> <span><strong>C)</strong> <code>!(renda &gt;= 3000.0)</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q06" value="D"> <span><strong>D)</strong> <code>(renda == 3000.0 &amp;&amp; score == 700)</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q06" value="E"> <span><strong>E)</strong> <code>(renda &gt; 4000.0 || score &gt; 800)</code></span></label>
                 </div>
             </div>
 
@@ -497,19 +498,19 @@
             <div class="card question-card">
                 <div class="question-header">QUESTÃO 07</div>
                 <div class="question-text">
-                    Examine o laço de repetição <code>for</code> abaixo, projetado para emitir etiquetas de lote de produção em uma impressora industrial:
+                    Examine o laço de repetição <code>for</code> abaixo, projetado para emitir relatórios pares em uma impressora industrial:
                     <pre class="code-block"><span class="code-keyword">int</span> i;
-<span class="code-keyword">for</span> (i = <span class="code-number">5</span>; i &lt;= <span class="code-number">25</span>; i += <span class="code-number">5</span>) {
-    <span class="code-func">printf</span>(<span class="code-string">"Etiqueta lote %d\n"</span>, i);
+<span class="code-keyword">for</span> (i = <span class="code-number">2</span>; i &lt;= <span class="code-number">10</span>; i += <span class="code-number">2</span>) {
+    <span class="code-func">printf</span>(<span class="code-string">"Processando lote %d\n"</span>, i);
 }</pre>
-                    Quantas vezes a mensagem <code>"Etiqueta lote"</code> será impressa na tela?
+                    Quantas vezes a mensagem <code>"Processando lote"</code> será exibida?
                 </div>
                 <div class="options">
-                    <label class="option-label"><input type="radio" name="Q07" value="A" required> <span><strong>A)</strong> 5 vezes</span></label>
-                    <label class="option-label"><input type="radio" name="Q07" value="B"> <span><strong>B)</strong> 10 vezes</span></label>
-                    <label class="option-label"><input type="radio" name="Q07" value="C"> <span><strong>C)</strong> 25 vezes</span></label>
-                    <label class="option-label"><input type="radio" name="Q07" value="D"> <span><strong>D)</strong> 4 vezes</span></label>
-                    <label class="option-label"><input type="radio" name="Q07" value="E"> <span><strong>E)</strong> 6 vezes</span></label>
+                    <label class="option-label"><input type="radio" name="Q07" value="A" required> <span><strong>A)</strong> 10 vezes</span></label>
+                    <label class="option-label"><input type="radio" name="Q07" value="B"> <span><strong>B)</strong> 4 vezes</span></label>
+                    <label class="option-label"><input type="radio" name="Q07" value="C"> <span><strong>C)</strong> 5 vezes</span></label>
+                    <label class="option-label"><input type="radio" name="Q07" value="D"> <span><strong>D)</strong> 6 vezes</span></label>
+                    <label class="option-label"><input type="radio" name="Q07" value="E"> <span><strong>E)</strong> 2 vezes</span></label>
                 </div>
             </div>
 
@@ -517,19 +518,19 @@
             <div class="card question-card">
                 <div class="question-header">QUESTÃO 08</div>
                 <div class="question-text">
-                    Analise a estrutura de repetição <code>while</code> em um algoritmo que controla a drenagem automática do reservatório de combustível de um gerador:
-                    <pre class="code-block"><span class="code-keyword">int</span> combustivel = <span class="code-number">40</span>;
-<span class="code-keyword">while</span> (combustivel &gt; <span class="code-number">0</span>) {
-    combustivel -= <span class="code-number">12</span>;
+                    Analise a estrutura de repetição <code>while</code> em um algoritmo de saque bancário automático:
+                    <pre class="code-block"><span class="code-keyword">int</span> saldo = <span class="code-number">50</span>;
+<span class="code-keyword">while</span> (saldo &gt; <span class="code-number">0</span>) {
+    saldo -= <span class="code-number">15</span>;
 }</pre>
-                    Qual será o valor final acumulado na variável <code>combustivel</code> após o término da execução do laço?
+                    Qual será o valor final da variável <code>saldo</code> após o término da execução do laço?
                 </div>
                 <div class="options">
-                    <label class="option-label"><input type="radio" name="Q08" value="A" required> <span><strong>A)</strong> 4</span></label>
-                    <label class="option-label"><input type="radio" name="Q08" value="B"> <span><strong>B)</strong> -8</span></label>
-                    <label class="option-label"><input type="radio" name="Q08" value="C"> <span><strong>C)</strong> 0</span></label>
-                    <label class="option-label"><input type="radio" name="Q08" value="D"> <span><strong>D)</strong> -12</span></label>
-                    <label class="option-label"><input type="radio" name="Q08" value="E"> <span><strong>E)</strong> 16</span></label>
+                    <label class="option-label"><input type="radio" name="Q08" value="A" required> <span><strong>A)</strong> 5</span></label>
+                    <label class="option-label"><input type="radio" name="Q08" value="B"> <span><strong>B)</strong> 0</span></label>
+                    <label class="option-label"><input type="radio" name="Q08" value="C"> <span><strong>C)</strong> -5</span></label>
+                    <label class="option-label"><input type="radio" name="Q08" value="D"> <span><strong>D)</strong> -10</span></label>
+                    <label class="option-label"><input type="radio" name="Q08" value="E"> <span><strong>E)</strong> 20</span></label>
                 </div>
             </div>
 
@@ -537,19 +538,19 @@
             <div class="card question-card">
                 <div class="question-header">QUESTÃO 09</div>
                 <div class="question-text">
-                    Um sensor pneumático monitora a despressurização de um pistão industrial (variável <code>pressao</code>) durante um ciclo de trabalho em C:
-                    <pre class="code-block"><span class="code-keyword">int</span> pressao = <span class="code-number">25</span>;
-<span class="code-keyword">while</span> (pressao &gt; <span class="code-number">0</span>) {
-    pressao -= <span class="code-number">6</span>;
+                    Um drone de inspeção monitora o consumo de sua bateria (variável <code>bat</code>) durante o voo por meio de um laço de repetição <code>while</code> em C:
+                    <pre class="code-block"><span class="code-keyword">int</span> bat = <span class="code-number">30</span>;
+<span class="code-keyword">while</span> (bat &gt; <span class="code-number">0</span>) {
+    bat -= <span class="code-number">8</span>;
 }</pre>
-                    Qual será o valor exato armazenado na variável <code>pressao</code> no momento em que o laço encerra sua execução?
+                    Qual será o valor exato armazenado na variável <code>bat</code> no momento em que o laço é encerrado?
                 </div>
                 <div class="options">
-                    <label class="option-label"><input type="radio" name="Q09" value="A" required> <span><strong>A)</strong> 1</span></label>
+                    <label class="option-label"><input type="radio" name="Q09" value="A" required> <span><strong>A)</strong> 6</span></label>
                     <label class="option-label"><input type="radio" name="Q09" value="B"> <span><strong>B)</strong> 0</span></label>
-                    <label class="option-label"><input type="radio" name="Q09" value="C"> <span><strong>C)</strong> -1</span></label>
-                    <label class="option-label"><input type="radio" name="Q09" value="D"> <span><strong>D)</strong> 5</span></label>
-                    <label class="option-label"><input type="radio" name="Q09" value="E"> <span><strong>E)</strong> -5</span></label>
+                    <label class="option-label"><input type="radio" name="Q09" value="C"> <span><strong>C)</strong> -2</span></label>
+                    <label class="option-label"><input type="radio" name="Q09" value="D"> <span><strong>D)</strong> -6</span></label>
+                    <label class="option-label"><input type="radio" name="Q09" value="E"> <span><strong>E)</strong> 8</span></label>
                 </div>
             </div>
 
@@ -557,9 +558,9 @@
             <div class="card question-card">
                 <div class="question-header">QUESTÃO 10</div>
                 <div class="question-text">
-                    Considere o seguinte algoritmo em C que contabiliza a quantidade de números pares dentro de uma sequência de amostragem:
+                    Considere o seguinte algoritmo em C que contabiliza a quantidade de números pares dentro de um intervalo de valores:
                     <pre class="code-block"><span class="code-keyword">int</span> i, pares = <span class="code-number">0</span>;
-<span class="code-keyword">for</span> (i = <span class="code-number">1</span>; i &lt;= <span class="code-number">8</span>; i++) {
+<span class="code-keyword">for</span> (i = <span class="code-number">1</span>; i &lt;= <span class="code-number">6</span>; i++) {
     <span class="code-keyword">if</span> (i % <span class="code-number">2</span> == <span class="code-number">0</span>) {
         pares++;
     }
@@ -568,9 +569,9 @@
                 </div>
                 <div class="options">
                     <label class="option-label"><input type="radio" name="Q10" value="A" required> <span><strong>A)</strong> 2</span></label>
-                    <label class="option-label"><input type="radio" name="Q10" value="B"> <span><strong>B)</strong> 8</span></label>
-                    <label class="option-label"><input type="radio" name="Q10" value="C"> <span><strong>C)</strong> 3</span></label>
-                    <label class="option-label"><input type="radio" name="Q10" value="D"> <span><strong>D)</strong> 4</span></label>
+                    <label class="option-label"><input type="radio" name="Q10" value="B"> <span><strong>B)</strong> 3</span></label>
+                    <label class="option-label"><input type="radio" name="Q10" value="C"> <span><strong>C)</strong> 6</span></label>
+                    <label class="option-label"><input type="radio" name="Q10" value="D"> <span><strong>D)</strong> 1</span></label>
                     <label class="option-label"><input type="radio" name="Q10" value="E"> <span><strong>E)</strong> 0</span></label>
                 </div>
             </div>
@@ -582,13 +583,13 @@
             <div class="card question-card">
                 <div class="question-header">QUESTÃO 11</div>
                 <div class="question-text">
-                    No Modelo Entidade-Relacionamento (MER), a representação conceitual da associação entre duas entidades que reflete uma regra do negócio (como <em>"Aluno MATRICULA-SE EM Disciplina"</em>) é denominada:
+                    No Modelo Entidade-Relacionamento (MER), o vínculo conceitual que estabelece como duas ou mais entidades se associam e interagem no mundo real (como por exemplo, <em>"Cliente REALIZA Pedido"</em>) é chamado de:
                 </div>
                 <div class="options">
-                    <label class="option-label"><input type="radio" name="Q11" value="A" required> <span><strong>A)</strong> Relacionamento</span></label>
-                    <label class="option-label"><input type="radio" name="Q11" value="B"> <span><strong>B)</strong> Chave Estrangeira</span></label>
-                    <label class="option-label"><input type="radio" name="Q11" value="C"> <span><strong>C)</strong> Atributo Multivalorado</span></label>
-                    <label class="option-label"><input type="radio" name="Q11" value="D"> <span><strong>D)</strong> Entidade Fraca</span></label>
+                    <label class="option-label"><input type="radio" name="Q11" value="A" required> <span><strong>A)</strong> Atributo derivado</span></label>
+                    <label class="option-label"><input type="radio" name="Q11" value="B"> <span><strong>B)</strong> Chave Primária</span></label>
+                    <label class="option-label"><input type="radio" name="Q11" value="C"> <span><strong>C)</strong> Relacionamento</span></label>
+                    <label class="option-label"><input type="radio" name="Q11" value="D"> <span><strong>D)</strong> Tabela Estrutural</span></label>
                     <label class="option-label"><input type="radio" name="Q11" value="E"> <span><strong>E)</strong> SGBD</span></label>
                 </div>
             </div>
@@ -597,15 +598,15 @@
             <div class="card question-card">
                 <div class="question-header">QUESTÃO 12</div>
                 <div class="question-text">
-                    Durante a especificação dos requisitos de software de uma plataforma de e-commerce, a equipe de banco de dados constrói o Diagrama Entidade-Relacionamento (DER).<br><br>
-                    Qual é o objetivo fundamental dessa etapa de modelagem conceitual antes de codificar em SQL?
+                    Durante a fase inicial de desenvolvimento de um sistema, a equipe de banco de dados elabora um Diagrama Entidade-Relacionamento (DER).<br><br>
+                    Qual é a principal finalidade dessa etapa de planejamento antes da codificação em SQL?
                 </div>
                 <div class="options">
-                    <label class="option-label"><input type="radio" name="Q12" value="A" required> <span><strong>A)</strong> Executar testes de estresse para mensurar a largura de banda da rede da empresa.</span></label>
-                    <label class="option-label"><input type="radio" name="Q12" value="B"> <span><strong>B)</strong> Automatizar a rotina diária de backup e restauração no servidor.</span></label>
-                    <label class="option-label"><input type="radio" name="Q12" value="C"> <span><strong>C)</strong> Criptografar as tabelas do banco de dados relacional em tempo de execução.</span></label>
-                    <label class="option-label"><input type="radio" name="Q12" value="D"> <span><strong>D)</strong> Substituir a necessidade de escrever comandos SQL no SGBD.</span></label>
-                    <label class="option-label"><input type="radio" name="Q12" value="E"> <span><strong>E)</strong> Mapear a estrutura, as entidades e as regras de negócio dos dados antes da programação no SQL.</span></label>
+                    <label class="option-label"><input type="radio" name="Q12" value="A" required> <span><strong>A)</strong> Gerar automaticamente os scripts de backup e restauração do servidor.</span></label>
+                    <label class="option-label"><input type="radio" name="Q12" value="B"> <span><strong>B)</strong> Criptografar as senhas e informações confidenciais salvas no sistema.</span></label>
+                    <label class="option-label"><input type="radio" name="Q12" value="C"> <span><strong>C)</strong> Mapear a estrutura e as regras de negócio dos dados antes de programar.</span></label>
+                    <label class="option-label"><input type="radio" name="Q12" value="D"> <span><strong>D)</strong> Otimizar a velocidade de busca de arquivos no disco rígido do servidor.</span></label>
+                    <label class="option-label"><input type="radio" name="Q12" value="E"> <span><strong>E)</strong> Testar o desempenho e a estabilidade do tráfego da rede da empresa.</span></label>
                 </div>
             </div>
 
@@ -613,13 +614,13 @@
             <div class="card question-card">
                 <div class="question-header">QUESTÃO 13</div>
                 <div class="question-text">
-                    Em um sistema de gestão escolar, definiu-se a seguinte regra de negócio: <em>"Cada Aluno possui apenas Um Prontuário Médico, e cada Prontuário Médico pertence a apenas Um Aluno"</em>.<br><br>
-                    Qual é a cardinalidade desse relacionamento?
+                    Em um sistema de gestão de frotas de uma empresa de transportes, estabeleceu-se a seguinte regra: <em>"Cada Motorista pode possuir apenas Uma Carteira de Habilitação (CNH), e cada CNH pertence a apenas Um Motorista"</em>.<br><br>
+                    Qual a cardinalidade deste relacionamento?
                 </div>
                 <div class="options">
-                    <label class="option-label"><input type="radio" name="Q13" value="A" required> <span><strong>A)</strong> 1:N (Um para Muitos)</span></label>
-                    <label class="option-label"><input type="radio" name="Q13" value="B"> <span><strong>B)</strong> N:M (Muitos para Muitos)</span></label>
-                    <label class="option-label"><input type="radio" name="Q13" value="C"> <span><strong>C)</strong> 1:1 (Um para Um)</span></label>
+                    <label class="option-label"><input type="radio" name="Q13" value="A" required> <span><strong>A)</strong> 1:1 (Um para Um)</span></label>
+                    <label class="option-label"><input type="radio" name="Q13" value="B"> <span><strong>B)</strong> 1:N (Um para Muitos)</span></label>
+                    <label class="option-label"><input type="radio" name="Q13" value="C"> <span><strong>C)</strong> N:M (Muitos para Muitos)</span></label>
                     <label class="option-label"><input type="radio" name="Q13" value="D"> <span><strong>D)</strong> N:1 (Muitos para Um)</span></label>
                     <label class="option-label"><input type="radio" name="Q13" value="E"> <span><strong>E)</strong> 0:0 (Indefinida)</span></label>
                 </div>
@@ -629,15 +630,15 @@
             <div class="card question-card">
                 <div class="question-header">QUESTÃO 14</div>
                 <div class="question-text">
-                    Considere o relacionamento entre as entidades <code>Departamento</code> e <code>Funcionario</code>, em que um Departamento pode possuir Vários Funcionários, mas cada Funcionário pertence a apenas Um Departamento (1:N).<br><br>
-                    Ao mapear esse modelo conceitual para o banco de dados relacional, como a associação deve ser implementada?
+                    Considere o relacionamento entre as entidades <code>Editora</code> e <code>Livro</code>, onde uma Editora pode publicar Vários Livros, mas cada Livro é publicado por apenas Uma Editora (1:N).<br><br>
+                    Ao mapear este modelo para o banco de dados relacional, como a associação deve ser implementada?
                 </div>
                 <div class="options">
-                    <label class="option-label"><input type="radio" name="Q14" value="A" required> <span><strong>A)</strong> Inserindo a chave primária de Funcionario como chave estrangeira na tabela Departamento.</span></label>
-                    <label class="option-label"><input type="radio" name="Q14" value="B"> <span><strong>B)</strong> Inserindo a chave primária de Departamento como chave estrangeira (FK) na tabela Funcionario.</span></label>
-                    <label class="option-label"><input type="radio" name="Q14" value="C"> <span><strong>C)</strong> Criando uma terceira tabela obrigatória chamada Departamento_Funcionario.</span></label>
-                    <label class="option-label"><input type="radio" name="Q14" value="D"> <span><strong>D)</strong> Eliminando a tabela Departamento e unindo todos os campos na tabela Funcionario.</span></label>
-                    <label class="option-label"><input type="radio" name="Q14" value="E"> <span><strong>E)</strong> Convertendo o campo Departamento em um atributo multivalorado.</span></label>
+                    <label class="option-label"><input type="radio" name="Q14" value="A" required> <span><strong>A)</strong> Criando uma terceira tabela obrigatória chamada Editora_Livro.</span></label>
+                    <label class="option-label"><input type="radio" name="Q14" value="B"> <span><strong>B)</strong> Inserindo a chave primária de Livro como chave estrangeira na tabela Editora.</span></label>
+                    <label class="option-label"><input type="radio" name="Q14" value="C"> <span><strong>C)</strong> Eliminando a tabela Editora e unindo todos os campos na tabela Livro.</span></label>
+                    <label class="option-label"><input type="radio" name="Q14" value="D"> <span><strong>D)</strong> Inserindo a chave primária de Editora como chave estrangeira (FK) na tabela Livro.</span></label>
+                    <label class="option-label"><input type="radio" name="Q14" value="E"> <span><strong>E)</strong> Convertendo o campo Livro em um atributo multivalorado na Editora.</span></label>
                 </div>
             </div>
 
@@ -645,15 +646,15 @@
             <div class="card question-card">
                 <div class="question-header">QUESTÃO 15</div>
                 <div class="question-text">
-                    O administrador de banco de dados de uma concessionária precisa criar uma nova base de dados estruturada no MySQL para armazenar o catálogo de veículos chamada <code>db_concessionaria</code>.<br><br>
+                    O administrador de banco de dados de um hospital precisa criar uma nova base de dados estruturada no MySQL para armazenar os prontuários dos pacientes.<br><br>
                     Qual comando SQL DDL deve ser executado?
                 </div>
                 <div class="options">
-                    <label class="option-label"><input type="radio" name="Q15" value="A" required> <span><strong>A)</strong> <code>CREATE TABLE db_concessionaria;</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q15" value="B"> <span><strong>B)</strong> <code>INSERT DATABASE db_concessionaria;</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q15" value="C"> <span><strong>C)</strong> <code>MAKE DATABASE db_concessionaria;</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q15" value="D"> <span><strong>D)</strong> <code>CREATE DATABASE db_concessionaria;</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q15" value="E"> <span><strong>E)</strong> <code>NEW SCHEMA db_concessionaria;</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q15" value="A" required> <span><strong>A)</strong> <code>CREATE TABLE db_hospital;</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q15" value="B"> <span><strong>B)</strong> <code>CREATE DATABASE db_hospital;</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q15" value="C"> <span><strong>C)</strong> <code>INSERT DATABASE db_hospital;</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q15" value="D"> <span><strong>D)</strong> <code>NEW SCHEMA db_hospital;</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q15" value="E"> <span><strong>E)</strong> <code>MAKE DATABASE db_hospital;</code></span></label>
                 </div>
             </div>
 
@@ -661,15 +662,15 @@
             <div class="card question-card">
                 <div class="question-header">QUESTÃO 16</div>
                 <div class="question-text">
-                    Deseja-se criar uma tabela chamada <code>clientes</code> contendo o campo <code>id_cli</code> (inteiro e chave primária) e o campo <code>cpf</code> (texto fixo de 11 caracteres).<br><br>
+                    Deseja-se criar uma tabela chamada <code>fornecedores</code> contendo o campo <code>id_forn</code> (inteiro e chave primária) e o campo <code>cnpj</code> (texto fixo de 14 caracteres).<br><br>
                     Qual a sintaxe SQL correta?
                 </div>
                 <div class="options">
-                    <label class="option-label"><input type="radio" name="Q16" value="A" required> <span><strong>A)</strong> <code>CREATE TABLE clientes (id_cli INT PRIMARY KEY, cpf CHAR(11));</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q16" value="B"> <span><strong>B)</strong> <code>CREATE DATABASE clientes (id_cli INT, cpf TEXT);</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q16" value="C"> <span><strong>C)</strong> <code>MAKE TABLE clientes (id_cli KEY, cpf VARCHAR(11));</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q16" value="D"> <span><strong>D)</strong> <code>ADD TABLE clientes (id_cli INT PRIMARY, cpf STRING);</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q16" value="E"> <span><strong>E)</strong> <code>NEW TABLE clientes (id_cli INT PK, cpf CHAR(11));</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q16" value="A" required> <span><strong>A)</strong> <code>CREATE DATABASE fornecedores (id_forn INT, cnpj TEXT);</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q16" value="B"> <span><strong>B)</strong> <code>MAKE TABLE fornecedores (id_forn KEY, cnpj VARCHAR(14));</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q16" value="C"> <span><strong>C)</strong> <code>CREATE TABLE fornecedores (id_forn INT PRIMARY KEY, cnpj CHAR(14));</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q16" value="D"> <span><strong>D)</strong> <code>ADD TABLE fornecedores (id_forn INT PRIMARY, cnpj STRING);</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q16" value="E"> <span><strong>E)</strong> <code>NEW TABLE fornecedores (id_forn INT PK, cnpj CHAR(14));</code></span></label>
                 </div>
             </div>
 
@@ -677,15 +678,15 @@
             <div class="card question-card">
                 <div class="question-header">QUESTÃO 17</div>
                 <div class="question-text">
-                    Um desenvolvedor precisa cadastrar um novo item na tabela <code>produtos</code> contendo as colunas <code>id</code>, <code>nome</code> e <code>categoria</code>.<br><br>
-                    Qual instrução SQL DML executa essa inserção corretamente?
+                    Um analista precisa cadastrar um novo colaborador na tabela <code>funcionarios</code> contendo as colunas <code>id</code>, <code>nome</code> e <code>cargo</code>.<br><br>
+                    Qual instrução SQL DML executa esse cadastro corretamente?
                 </div>
                 <div class="options">
-                    <label class="option-label"><input type="radio" name="Q17" value="A" required> <span><strong>A)</strong> <code>ADD INTO produtos VALUES (50, 'Teclado', 'Periféricos');</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q17" value="B"> <span><strong>B)</strong> <code>UPDATE produtos SET nome='Teclado', categoria='Periféricos' WHERE id=50;</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q17" value="C"> <span><strong>C)</strong> <code>INSERT INTO produtos (id, nome, categoria) VALUES (50, 'Teclado', 'Periféricos');</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q17" value="D"> <span><strong>D)</strong> <code>CREATE RECORD produtos (50, 'Teclado', 'Periféricos');</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q17" value="E"> <span><strong>E)</strong> <code>SELECT INTO produtos VALUES (50, 'Teclado', 'Periféricos');</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q17" value="A" required> <span><strong>A)</strong> <code>ADD INTO funcionarios VALUES (101, 'Carlos Silva', 'Analista');</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q17" value="B"> <span><strong>B)</strong> <code>UPDATE funcionarios SET nome='Carlos Silva', cargo='Analista' WHERE id=101;</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q17" value="C"> <span><strong>C)</strong> <code>CREATE RECORD funcionarios (101, 'Carlos Silva', 'Analista');</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q17" value="D"> <span><strong>D)</strong> <code>SELECT INTO funcionarios VALUES (101, 'Carlos Silva', 'Analista');</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q17" value="E"> <span><strong>E)</strong> <code>INSERT INTO funcionarios (id, nome, cargo) VALUES (101, 'Carlos Silva', 'Analista');</code></span></label>
                 </div>
             </div>
 
@@ -693,14 +694,14 @@
             <div class="card question-card">
                 <div class="question-header">QUESTÃO 18</div>
                 <div class="question-text">
-                    Qual é a função primordial de uma <strong>Chave Primária (Primary Key)</strong> em uma tabela de banco de dados relacional?
+                    Qual é a principal função de uma <strong>Chave Primária (Primary Key)</strong> em uma tabela de banco de dados relacional?
                 </div>
                 <div class="options">
-                    <label class="option-label"><input type="radio" name="Q18" value="A" required> <span><strong>A)</strong> Estabelecer conexões diretas entre servidores de bancos de dados externos.</span></label>
-                    <label class="option-label"><input type="radio" name="Q18" value="B"> <span><strong>B)</strong> Permitir que múltiplos registros compartilhem o mesmo código identificador sem restrições.</span></label>
-                    <label class="option-label"><input type="radio" name="Q18" value="C"> <span><strong>C)</strong> Criptografar automaticamente informações confidenciais salvas no sistema.</span></label>
-                    <label class="option-label"><input type="radio" name="Q18" value="D"> <span><strong>D)</strong> Identificar cada registro de forma única e exclusiva, impedindo duplicidades e valores nulos.</span></label>
-                    <label class="option-label"><input type="radio" name="Q18" value="E"> <span><strong>E)</strong> Salvar automaticamente o histórico de alterações realizadas no banco.</span></label>
+                    <label class="option-label"><input type="radio" name="Q18" value="A" required> <span><strong>A)</strong> Conectar tabelas de diferentes bancos de dados externos.</span></label>
+                    <label class="option-label"><input type="radio" name="Q18" value="B"> <span><strong>B)</strong> Identificar cada registro de forma única e exclusiva, impedindo duplicidade e valores nulos.</span></label>
+                    <label class="option-label"><input type="radio" name="Q18" value="C"> <span><strong>C)</strong> Criptografar senhas de usuários do sistema.</span></label>
+                    <label class="option-label"><input type="radio" name="Q18" value="D"> <span><strong>D)</strong> Permitir que múltiplos registros possuam o mesmo código identificador.</span></label>
+                    <label class="option-label"><input type="radio" name="Q18" value="E"> <span><strong>E)</strong> Salvar automaticamente o histórico de alterações das tabelas.</span></label>
                 </div>
             </div>
 
@@ -708,14 +709,14 @@
             <div class="card question-card">
                 <div class="question-header">QUESTÃO 19</div>
                 <div class="question-text">
-                    Qual das opções a seguir apresenta a definição tecnicamente correta sobre o conceito e o comportamento de uma <strong>Chave Primária (Primary Key)</strong> no modelo relacional?
+                    Qual das opções a seguir apresenta a definição tecnicamente correta sobre o conceito e a função de uma <strong>Chave Primária (Primary Key)</strong> em uma tabela de banco de dados relacional?
                 </div>
                 <div class="options">
-                    <label class="option-label"><input type="radio" name="Q19" value="A" required> <span><strong>A)</strong> É uma coluna ou conjunto de colunas que identifica de modo único cada registro da tabela, proibindo valores duplicados e nulos.</span></label>
-                    <label class="option-label"><input type="radio" name="Q19" value="B"> <span><strong>B)</strong> É uma coluna utilizada exclusivamente para vincular tabelas de outros bancos externos.</span></label>
-                    <label class="option-label"><input type="radio" name="Q19" value="C"> <span><strong>C)</strong> É o comando SQL responsável por realizar rotinas automáticas de backup no servidor.</span></label>
-                    <label class="option-label"><input type="radio" name="Q19" value="D"> <span><strong>D)</strong> É um campo que armazena obrigatoriamente senhas e hashs de autenticação.</span></label>
-                    <label class="option-label"><input type="radio" name="Q19" value="E"> <span><strong>E)</strong> É um atributo que permite valores repetidos a fim de acelerar consultas de busca.</span></label>
+                    <label class="option-label"><input type="radio" name="Q19" value="A" required> <span><strong>A)</strong> É uma coluna usada para conectar tabelas de bancos externos.</span></label>
+                    <label class="option-label"><input type="radio" name="Q19" value="B"> <span><strong>B)</strong> É um campo ou conjunto de campos que identifica cada registro de forma única e exclusiva, proibindo valores duplicados e nulos.</span></label>
+                    <label class="option-label"><input type="radio" name="Q19" value="C"> <span><strong>C)</strong> É o comando SQL utilizado para criar backups no servidor.</span></label>
+                    <label class="option-label"><input type="radio" name="Q19" value="D"> <span><strong>D)</strong> É um campo que armazena obrigatoriamente senhas criptografadas.</span></label>
+                    <label class="option-label"><input type="radio" name="Q19" value="E"> <span><strong>E)</strong> É um atributo que pode conter valores repetidos para otimizar pesquisas.</span></label>
                 </div>
             </div>
 
@@ -723,14 +724,14 @@
             <div class="card question-card">
                 <div class="question-header">QUESTÃO 20</div>
                 <div class="question-text">
-                    Para atualizar o salário de um colaborador cujo código identificador é <code>id = 12</code> para o novo valor de <code>R$ 4500.00</code> na tabela <code>funcionarios</code>, qual comando SQL DML deve ser utilizado?
+                    Para atualizar o preço de um produto específico cujo código identificador é <code>id = 3</code> para o novo valor de <code>R$ 49,90</code> na tabela <code>produtos</code>, qual comando DML em SQL deve ser utilizado?
                 </div>
                 <div class="options">
-                    <label class="option-label"><input type="radio" name="Q20" value="A" required> <span><strong>A)</strong> <code>CHANGE funcionarios SET salario = 4500.00 WHERE id = 12;</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q20" value="B"> <span><strong>B)</strong> <code>MODIFY funcionarios SET salario = 4500.00 WHERE id = 12;</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q20" value="C"> <span><strong>C)</strong> <code>INSERT INTO funcionarios SET salario = 4500.00 WHERE id = 12;</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q20" value="D"> <span><strong>D)</strong> <code>ALTER TABLE funcionarios UPDATE salario = 4500.00 WHERE id = 12;</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q20" value="E"> <span><strong>E)</strong> <code>UPDATE funcionarios SET salario = 4500.00 WHERE id = 12;</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q20" value="A" required> <span><strong>A)</strong> <code>CHANGE produtos SET preco = 49.90 WHERE id = 3;</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q20" value="B"> <span><strong>B)</strong> <code>INSERT INTO produtos SET preco = 49.90 WHERE id = 3;</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q20" value="C"> <span><strong>C)</strong> <code>MODIFY produtos SET preco = 49.90 WHERE id = 3;</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q20" value="D"> <span><strong>D)</strong> <code>UPDATE produtos SET preco = 49.90 WHERE id = 3;</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q20" value="E"> <span><strong>E)</strong> <code>ALTER TABLE produtos UPDATE preco = 49.90 WHERE id = 3;</code></span></label>
                 </div>
             </div>
 
@@ -775,31 +776,31 @@
         // ================= CONFIGURAÇÕES DA AVALIAÇÃO =================
         const DURACAO_MINUTOS = 50;
         const TOTAL_QUESTOES = 20;
-        const MAX_VIOLACOES = 1; // 1 = Penaliza e encerra imediatamente na primeira saída de aba
+        const MAX_VIOLACOES = 1;
         const DOCENTE_EMAIL = "gabrielmalaquias@fieg.com.br";
 
         // Gabarito oficial (Q01-Q10: Lógica de Programação | Q11-Q20: Banco de Dados)
         const GABARITO = {
-            Q01: "C",
-            Q02: "A",
-            Q03: "E",
-            Q04: "B",
-            Q05: "D",
-            Q06: "C",
-            Q07: "A",
-            Q08: "B",
+            Q01: "A",
+            Q02: "D",
+            Q03: "C",
+            Q04: "E",
+            Q05: "B",
+            Q06: "A",
+            Q07: "C",
+            Q08: "D",
             Q09: "C",
-            Q10: "D",
-            Q11: "A",
-            Q12: "E",
-            Q13: "C",
-            Q14: "B",
-            Q15: "D",
-            Q16: "A",
-            Q17: "C",
-            Q18: "D",
-            Q19: "A",
-            Q20: "E"
+            Q10: "B",
+            Q11: "C",
+            Q12: "C",
+            Q13: "A",
+            Q14: "D",
+            Q15: "B",
+            Q16: "C",
+            Q17: "E",
+            Q18: "B",
+            Q19: "B",
+            Q20: "D"
         };
 
         // ================= VARIÁVEIS DE CONTROLE =================
@@ -821,12 +822,10 @@
                 return;
             }
 
-            // Preenche campos ocultos
             document.getElementById("hiddenName").value = name;
             document.getElementById("hiddenEmail").value = email;
             document.getElementById("emailSubject").value = `Avaliação 4º Bimestre (Lógica e BD) - ${name}`;
 
-            // Alterna telas
             document.getElementById("introScreen").classList.add("hidden");
             document.getElementById("examForm").classList.remove("hidden");
 
@@ -834,6 +833,7 @@
             startTime = new Date();
             startTimer();
             activateAntiCheat();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         // ================= TEMPORIZADOR =================
@@ -855,7 +855,7 @@
 
                 if (totalSeconds <= 0) {
                     clearInterval(timerInterval);
-                    finalizeExam("TEMPO ESGOTADO (50 minutos atingidos)");
+                    finalizeExam(`TEMPO ESGOTADO (${DURACAO_MINUTOS} minutos atingidos)`);
                 }
             }, 1000);
         }
@@ -916,6 +916,10 @@
                 const checked = document.querySelector(`input[name="${qName}"]:checked`);
                 if (!checked) {
                     alert(`Você ainda não respondeu a QUESTÃO ${String(i).padStart(2, '0')}. Responda todas as questões antes de finalizar.`);
+                    const firstOption = document.querySelector(`input[name="${qName}"]`);
+                    if (firstOption) {
+                        firstOption.closest('.question-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
                     return;
                 }
             }
@@ -1020,6 +1024,7 @@
             // Exibe tela de conclusão
             form.classList.add("hidden");
             document.getElementById("receiptScreen").classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
     </script>
 </body>
