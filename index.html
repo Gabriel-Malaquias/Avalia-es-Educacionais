@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Avaliação 4º Bimestre - Desenvolvimento de Sistemas (20 Questões)</title>
+    <title>Avaliação Continuada - Big Data e Análise de Dados (12 Questões)</title>
     <style>
         :root {
             --primary: #0f172a;
@@ -207,6 +207,9 @@
             color: var(--secondary);
             margin-bottom: 10px;
             font-size: 1.05rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
         .question-text {
@@ -230,6 +233,7 @@
         .code-string { color: #4ade80; }
         .code-number { color: #f472b6; }
         .code-func { color: #facc15; }
+        .code-comment { color: #94a3b8; font-style: italic; }
 
         .options {
             display: flex;
@@ -291,21 +295,6 @@
             margin-bottom: 12px;
         }
 
-        .status-badge {
-            display: inline-block;
-            padding: 4px 10px;
-            border-radius: 999px;
-            font-size: 0.8rem;
-            font-weight: bold;
-            background: #dcfce7;
-            color: #166534;
-        }
-
-        .status-badge.penalized {
-            background: #fee2e2;
-            color: #991b1b;
-        }
-
         @media (max-width: 600px) {
             .top-bar {
                 flex-direction: column;
@@ -323,40 +312,40 @@
 
     <!-- Barra Superior -->
     <div class="top-bar">
-        <div class="info">Curso Técnico em Desenvolvimento de Sistemas • 4º Bimestre • Lógica & Banco de Dados</div>
-        <div class="timer-box" id="timerDisplay">50:00</div>
+        <div class="info">Sistemas de Informação • 7º Semestre • Big Data e Análise de Dados</div>
+        <div class="timer-box" id="timerDisplay">40:00</div>
     </div>
 
     <div class="container">
         <!-- TELA 1: IDENTIFICAÇÃO E REGRAS -->
         <div id="introScreen" class="card">
             <div class="header-grid">
-                <div class="header-item"><strong>Curso</strong>Técnico em Desenvolvimento de Sistemas</div>
-                <div class="header-item"><strong>Período</strong>4º Bimestre</div>
-                <div class="header-item"><strong>Unidades Curriculares</strong>Lógica de Programação e Banco de Dados</div>
+                <div class="header-item"><strong>Curso</strong>Sistemas de Informação (UNIDESC)</div>
+                <div class="header-item"><strong>Período / Turno</strong>7º Semestre • Noturno</div>
+                <div class="header-item"><strong>Disciplina</strong>Big Data - Análise de Dados (Continuação VA2)</div>
                 <div class="header-item"><strong>Docente</strong>Prof. Gabriel Malaquias Rodrigues</div>
-                <div class="header-item"><strong>Total de Questões</strong>20 Questões Objetivas</div>
-                <div class="header-item"><strong>Duração Máxima</strong>50 Minutos</div>
+                <div class="header-item"><strong>Total de Questões</strong>12 Questões Objetivas</div>
+                <div class="header-item"><strong>Duração Máxima</strong>40 Minutos</div>
             </div>
 
             <div class="rules-box">
                 <h3>⚠️ REGRAS RÍGIDAS DE APLICAÇÃO ONLINE (LEIA ANTES DE INICIAR)</h3>
                 <ul>
-                    <li>Esta avaliação substitui a aplicação presencial e compõe a nota do <strong>4º Bimestre</strong>.</li>
+                    <li>Esta avaliação remota dá continuidade aos estudos de <strong>Big Data e Análise de Dados com PySpark</strong>.</li>
                     <li><strong>Sistema Anti-Cola Ativo:</strong> Durante toda a realização da prova, <strong>é estritamente proibido trocar de aba, minimizar o navegador, abrir outros aplicativos ou clicar fora da janela da avaliação</strong>.</li>
                     <li><strong>Penalidade Automática:</strong> Caso o sistema detecte saída da aba/janela antes do envio final, a tentativa será considerada fraude, <strong>aplicando penalidade imediata (nota 0,0 / bloqueio)</strong> e notificando o docente.</li>
-                    <li>Você possui <strong>50 minutos</strong> para concluir as 20 questões (10 de Lógica de Programação e 10 de Banco de Dados). Caso termine antes, clique em <em>"Finalizar e Enviar Avaliação"</em>.</li>
+                    <li>Você possui <strong>40 minutos</strong> para concluir as 12 questões. Caso termine antes, clique em <em>"Finalizar e Enviar Avaliação"</em>.</li>
                 </ul>
             </div>
 
             <div class="form-group">
-                <label for="studentName">Nome Completo do(a) Aluno(a): *</label>
+                <label for="studentName">Nome Completo do(a) Acadêmico(a): *</label>
                 <input type="text" id="studentName" placeholder="Digite seu nome completo conforme chamada" required>
             </div>
 
             <div class="form-group">
                 <label for="studentEmail">Seu E-mail (Institucional ou Pessoal): *</label>
-                <input type="email" id="studentEmail" placeholder="aluno@exemplo.com" required>
+                <input type="email" id="studentEmail" placeholder="academico@exemplo.com" required>
             </div>
 
             <button type="button" class="btn" onclick="startExam()">Concordar com as Regras e Iniciar Avaliação</button>
@@ -365,7 +354,7 @@
         <!-- TELA 2: FORMULÁRIO DA PROVA -->
         <form id="examForm" class="hidden" action="https://formsubmit.co/gabrielmalaquias@fieg.com.br" method="POST">
             <!-- Configurações ocultas do FormSubmit -->
-            <input type="hidden" name="_subject" id="emailSubject" value="Avaliação 4º Bimestre (Lógica & BD) - Respostas">
+            <input type="hidden" name="_subject" id="emailSubject" value="Avaliação Continuada (Big Data - PySpark) - Respostas">
             <input type="hidden" name="_captcha" value="false">
             <input type="hidden" name="_template" value="table">
             <input type="hidden" name="Aluno_Nome" id="hiddenName">
@@ -374,657 +363,388 @@
             <input type="hidden" name="Violacoes_Detectadas" id="hiddenViolations" value="0">
             <input type="hidden" name="Log_Ocorrencias" id="hiddenLog" value="Nenhuma ocorrência.">
             <input type="hidden" name="Tempo_Utilizado" id="hiddenTimeSpent">
-            <input type="hidden" name="Acertos_Logica" id="hiddenScoreLogic">
-            <input type="hidden" name="Acertos_Banco_Dados" id="hiddenScoreDB">
             <input type="hidden" name="Acertos_Totais" id="hiddenScore">
             <input type="hidden" name="Nota_Calculada" id="hiddenGrade">
             <input type="hidden" name="Detalhamento_Respostas" id="hiddenAnswersDetail">
 
-            <!-- ================= UNIDADE CURRICULAR: LÓGICA DE PROGRAMAÇÃO ================= -->
-            <div class="section-divider">UNIDADE CURRICULAR – LÓGICA DE PROGRAMAÇÃO (Questões 01 a 10)</div>
+            <div class="section-divider">BIG DATA & ENGENHARIA DE DADOS COM PYSPARK (Questões 01 a 12)</div>
 
-            <!-- QUESTÃO 01 -->
+            <!-- QUESTÃO 01 (Fácil) -->
             <div class="card question-card">
-                <div class="question-header">QUESTÃO 01</div>
+                <div class="question-header"><span>QUESTÃO 01</span></div>
                 <div class="question-text">
-                    Um programador está desenvolvendo um módulo de controle de caixa bancário em linguagem C. Para que o sistema seja executado pelo sistema operacional, é obrigatório definir o ponto de entrada padrão do programa.<br><br>
-                    Qual é a assinatura correta dessa função principal?
+                    Em pipelines de Big Data construídos com Apache Spark, as operações sobre DataFrames são divididas em <strong>Transformações</strong> e <strong>Ações</strong>.<br><br>
+                    Assinale a alternativa que apresenta exclusivamente operações classificadas como <strong>Transformações</strong> (que apenas constroem o plano lógico de execução sem disparar processamento imediato):
                 </div>
                 <div class="options">
-                    <label class="option-label"><input type="radio" name="Q01" value="A" required> <span><strong>A)</strong> <code>int main() { ... return 0; }</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q01" value="B"> <span><strong>B)</strong> <code>void startSystem() { ... }</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q01" value="C"> <span><strong>C)</strong> <code>program CaixaBancario() { ... }</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q01" value="D"> <span><strong>D)</strong> <code>execute main() { ... }</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q01" value="E"> <span><strong>E)</strong> <code>public static void main() { ... }</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q01" value="A" required> <span><strong>A)</strong> <code>select()</code>, <code>filter()</code> e <code>withColumn()</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q01" value="B"> <span><strong>B)</strong> <code>collect()</code>, <code>count()</code> e <code>show()</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q01" value="C"> <span><strong>C)</strong> <code>filter()</code>, <code>take(10)</code> e <code>write.parquet()</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q01" value="D"> <span><strong>D)</strong> <code>groupBy()</code>, <code>first()</code> e <code>count()</code></span></label>
                 </div>
             </div>
 
-            <!-- QUESTÃO 02 -->
+            <!-- QUESTÃO 02 (Médio) -->
             <div class="card question-card">
-                <div class="question-header">QUESTÃO 02</div>
+                <div class="question-header"><span>QUESTÃO 02</span></div>
                 <div class="question-text">
-                    Durante a criação de um sistema de estoque em C, o usuário precisa digitar o código identificador de um produto (número inteiro) pelo teclado.<br><br>
-                    Qual instrução realiza a leitura correta e salva o valor na variável <code>codigo</code>?
+                    Um engenheiro de dados precisa enriquecer um DataFrame de pedidos (<code>df_pedidos</code>) cruzando-o com uma tabela pequena de estados brasileiros (<code>df_estados</code>, contendo apenas 27 linhas) para obter o nome completo da UF. Para evitar o custo de movimentação de dados pela rede (<em>Shuffle</em>) da tabela maior, qual estratégia de junção deve ser aplicada no PySpark?
                 </div>
                 <div class="options">
-                    <label class="option-label"><input type="radio" name="Q02" value="A" required> <span><strong>A)</strong> <code>printf("%d", codigo);</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q02" value="B"> <span><strong>B)</strong> <code>scanf("%f", codigo);</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q02" value="C"> <span><strong>C)</strong> <code>cin &gt;&gt; codigo;</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q02" value="D"> <span><strong>D)</strong> <code>scanf("%d", &amp;codigo);</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q02" value="E"> <span><strong>E)</strong> <code>read("%d", &amp;codigo);</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q02" value="A" required> <span><strong>A)</strong> Utilizar <code>F.broadcast(df_estados)</code> no join, replicando a tabela pequena na memória de todos os nós executores.</span></label>
+                    <label class="option-label"><input type="radio" name="Q02" value="B"> <span><strong>B)</strong> Aplicar <code>df_pedidos.coalesce(1)</code> antes do join para concentrar todos os pedidos em um único executor.</span></label>
+                    <label class="option-label"><input type="radio" name="Q02" value="C"> <span><strong>C)</strong> Converter ambos os DataFrames para arquivos CSV locais utilizando <code>toPandas()</code> antes de realizar a junção.</span></label>
+                    <label class="option-label"><input type="radio" name="Q02" value="D"> <span><strong>D)</strong> Executar <code>df_pedidos.repartition(1000)</code> para forçar um <em>Sort-Merge Join</em> distribuído em disco.</span></label>
                 </div>
             </div>
 
-            <!-- QUESTÃO 03 -->
+            <!-- QUESTÃO 03 (Fácil) -->
             <div class="card question-card">
-                <div class="question-header">QUESTÃO 03</div>
+                <div class="question-header"><span>QUESTÃO 03</span></div>
                 <div class="question-text">
-                    Em um algoritmo para verificar a distribuição de itens em pacotes, foi aplicada a seguinte operação matemática em C:
-                    <pre class="code-block"><span class="code-keyword">int</span> resultado = <span class="code-number">45</span> % <span class="code-number">7</span>;</pre>
-                    Qual será o valor final armazenado na variável <code>resultado</code>?
+                    Ao armazenar grandes volumes de dados processados em um Data Lake corporativo, o formato colunar <strong>Apache Parquet</strong> é amplamente adotado como padrão de mercado em substituição a arquivos CSV ou JSON.<br><br>
+                    Qual é uma das principais vantagens técnicas do formato Parquet para consultas analíticas no Spark?
                 </div>
                 <div class="options">
-                    <label class="option-label"><input type="radio" name="Q03" value="A" required> <span><strong>A)</strong> 6</span></label>
-                    <label class="option-label"><input type="radio" name="Q03" value="B"> <span><strong>B)</strong> 0</span></label>
-                    <label class="option-label"><input type="radio" name="Q03" value="C"> <span><strong>C)</strong> 3</span></label>
-                    <label class="option-label"><input type="radio" name="Q03" value="D"> <span><strong>D)</strong> 6.42</span></label>
-                    <label class="option-label"><input type="radio" name="Q03" value="E"> <span><strong>E)</strong> 5</span></label>
+                    <label class="option-label"><input type="radio" name="Q03" value="A" required> <span><strong>A)</strong> Permite a leitura direta em editores de texto simples sem necessidade de ferramentas de parsing.</span></label>
+                    <label class="option-label"><input type="radio" name="Q03" value="B"> <span><strong>B)</strong> Suporta <em>Column Pruning</em> (leitura apenas das colunas solicitadas na consulta) e alta taxa de compressão nativa.</span></label>
+                    <label class="option-label"><input type="radio" name="Q03" value="C"> <span><strong>C)</strong> Dispensa o armazenamento de metadados de esquema (tipos de dados), exigindo inferência a cada leitura.</span></label>
+                    <label class="option-label"><input type="radio" name="Q03" value="D"> <span><strong>D)</strong> Impede que o arquivo seja dividido em blocos distribuídos, garantindo leitura sequencial em uma única thread.</span></label>
                 </div>
             </div>
 
-            <!-- QUESTÃO 04 -->
+            <!-- QUESTÃO 04 (Médio) -->
             <div class="card question-card">
-                <div class="question-header">QUESTÃO 04</div>
+                <div class="question-header"><span>QUESTÃO 04</span></div>
                 <div class="question-text">
-                    Um parque de diversões utiliza um sistema em C para validar a entrada de visitantes em uma montanha-russa. Considere o código abaixo:
-                    <pre class="code-block"><span class="code-keyword">int</span> idade = <span class="code-number">15</span>;
-<span class="code-keyword">if</span> (idade &gt;= <span class="code-number">16</span>) {
-    <span class="code-func">printf</span>(<span class="code-string">"Acesso Permitido"</span>);
-} <span class="code-keyword">else</span> {
-    <span class="code-func">printf</span>(<span class="code-string">"Acesso Negado"</span>);
-}</pre>
-                    Qual mensagem será exibida no monitor?
+                    Analise o trecho de código em PySpark abaixo, utilizado para aplicar regras de classificação de risco em transações financeiras:
+                    <pre class="code-block">df_risco = df_transacoes.<span class="code-func">withColumn</span>(
+    <span class="code-string">"nivel_risco"</span>,
+    F.<span class="code-func">when</span>(F.<span class="code-func">col</span>(<span class="code-string">"valor"</span>) > <span class="code-number">10000</span>, <span class="code-string">"ALTO"</span>)
+     .<span class="code-func">when</span>(F.<span class="code-func">col</span>(<span class="code-string">"valor"</span>) > <span class="code-number">2000</span>, <span class="code-string">"MEDIO"</span>)
+     .<span class="code-func">otherwise</span>(<span class="code-string">"BAIXO"</span>)
+)</pre>
+                    Caso uma transação possua <code>valor = 15000</code>, qual será o resultado atribuído à coluna <code>nivel_risco</code> e por quê?
                 </div>
                 <div class="options">
-                    <label class="option-label"><input type="radio" name="Q04" value="A" required> <span><strong>A)</strong> Acesso Permitido</span></label>
-                    <label class="option-label"><input type="radio" name="Q04" value="B"> <span><strong>B)</strong> Acesso Permitido Acesso Negado</span></label>
-                    <label class="option-label"><input type="radio" name="Q04" value="C"> <span><strong>C)</strong> Erro de execução</span></label>
-                    <label class="option-label"><input type="radio" name="Q04" value="D"> <span><strong>D)</strong> Nenhuma mensagem</span></label>
-                    <label class="option-label"><input type="radio" name="Q04" value="E"> <span><strong>E)</strong> Acesso Negado</span></label>
+                    <label class="option-label"><input type="radio" name="Q04" value="A" required> <span><strong>A)</strong> <code>"MEDIO"</code>, pois a segunda cláusula <code>when</code> sobrescreve o resultado da primeira por também ser verdadeira.</span></label>
+                    <label class="option-label"><input type="radio" name="Q04" value="B"> <span><strong>B)</strong> <code>"ALTO"</code>, pois a avaliação ocorre de forma sequencial e encerra na primeira condição verdadeira encontrada.</span></label>
+                    <label class="option-label"><input type="radio" name="Q04" value="C"> <span><strong>C)</strong> <code>"BAIXO"</code>, pois o método <code>otherwise()</code> é executado como fallback sempre que há conflito entre duas condições.</span></label>
+                    <label class="option-label"><input type="radio" name="Q04" value="D"> <span><strong>D)</strong> Erro de execução, pois não é permitido encadear múltiplos métodos <code>when()</code> na mesma expressão de coluna.</span></label>
                 </div>
             </div>
 
-            <!-- QUESTÃO 05 -->
+            <!-- QUESTÃO 05 (Médio) -->
             <div class="card question-card">
-                <div class="question-header">QUESTÃO 05</div>
+                <div class="question-header"><span>QUESTÃO 05</span></div>
                 <div class="question-text">
-                    Um programa de fidelidade de um posto de combustíveis classifica os clientes de acordo com os pontos acumulados. Analise o trecho a seguir:
-                    <pre class="code-block"><span class="code-keyword">int</span> pontos = <span class="code-number">750</span>;
-<span class="code-keyword">if</span> (pontos &gt;= <span class="code-number">1000</span>) {
-    <span class="code-func">printf</span>(<span class="code-string">"VIP"</span>);
-} <span class="code-keyword">else if</span> (pontos &gt;= <span class="code-number">500</span>) {
-    <span class="code-func">printf</span>(<span class="code-string">"GOLD"</span>);
-} <span class="code-keyword">else</span> {
-    <span class="code-func">printf</span>(<span class="code-string">"SILVER"</span>);
-}</pre>
-                    Qual categoria será atribuída e impressa na tela?
+                    Em um pipeline de limpeza de dados, um analista executa a seguinte instrução sobre um DataFrame que contém registros duplicados de clientes:
+                    <pre class="code-block">df_limpo = df_clientes.<span class="code-func">dropDuplicates</span>([<span class="code-string">"cpf"</span>])</pre>
+                    Qual é o comportamento exato dessa operação no Apache Spark?
                 </div>
                 <div class="options">
-                    <label class="option-label"><input type="radio" name="Q05" value="A" required> <span><strong>A)</strong> VIP</span></label>
-                    <label class="option-label"><input type="radio" name="Q05" value="B"> <span><strong>B)</strong> GOLD</span></label>
-                    <label class="option-label"><input type="radio" name="Q05" value="C"> <span><strong>C)</strong> SILVER</span></label>
-                    <label class="option-label"><input type="radio" name="Q05" value="D"> <span><strong>D)</strong> VIPGOLD</span></label>
-                    <label class="option-label"><input type="radio" name="Q05" value="E"> <span><strong>E)</strong> Nenhuma das alternativas</span></label>
+                    <label class="option-label"><input type="radio" name="Q05" value="A" required> <span><strong>A)</strong> Remove a coluna <code>"cpf"</code> do DataFrame caso ela contenha qualquer valor repetido.</span></label>
+                    <label class="option-label"><input type="radio" name="Q05" value="B"> <span><strong>B)</strong> Exclui todas as linhas cujo CPF apareça mais de uma vez, não mantendo nenhuma ocorrência do cliente.</span></label>
+                    <label class="option-label"><input type="radio" name="Q05" value="C"> <span><strong>C)</strong> Mantém apenas um registro por valor único de <code>"cpf"</code>, disparando uma operação de <em>Shuffle</em> entre as partições do cluster.</span></label>
+                    <label class="option-label"><input type="radio" name="Q05" value="D"> <span><strong>D)</strong> Substitui os valores duplicados da coluna <code>"cpf"</code> por <code>null</code> sem alterar a quantidade de linhas.</span></label>
                 </div>
             </div>
 
-            <!-- QUESTÃO 06 -->
+            <!-- QUESTÃO 06 (Fácil) -->
             <div class="card question-card">
-                <div class="question-header">QUESTÃO 06</div>
+                <div class="question-header"><span>QUESTÃO 06</span></div>
                 <div class="question-text">
-                    Uma instituição financeira aprova empréstimos apenas se o cliente possuir renda mensal maior ou igual a R$ 3.000,00 <strong>E</strong> pontuação de crédito (score) acima de 700. Considerando <code>renda = 3500.0</code> e <code>score = 720</code>.<br><br>
-                    Qual das expressões condicionais em C retornará verdadeiro (1)?
+                    Durante o tratamento de qualidade de dados (<em>Data Quality</em>) no PySpark, é comum lidar com campos ausentes (<code>null</code>). Qual método é utilizado para substituir valores nulos de colunas numéricas por <code>0</code> e colunas de texto por <code>"NÃO INFORMADO"</code> em uma única chamada?
                 </div>
                 <div class="options">
-                    <label class="option-label"><input type="radio" name="Q06" value="A" required> <span><strong>A)</strong> <code>(renda &gt;= 3000.0 &amp;&amp; score &gt; 700)</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q06" value="B"> <span><strong>B)</strong> <code>(renda &lt; 3000.0 || score &lt; 700)</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q06" value="C"> <span><strong>C)</strong> <code>!(renda &gt;= 3000.0)</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q06" value="D"> <span><strong>D)</strong> <code>(renda == 3000.0 &amp;&amp; score == 700)</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q06" value="E"> <span><strong>E)</strong> <code>(renda &gt; 4000.0 || score &gt; 800)</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q06" value="A" required> <span><strong>A)</strong> <code>df.na.drop({"valor": 0, "cidade": "NÃO INFORMADO"})</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q06" value="B"> <span><strong>B)</strong> <code>df.na.fill({"valor": 0, "cidade": "NÃO INFORMADO"})</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q06" value="C"> <span><strong>C)</strong> <code>df.filter(F.col("valor").isNull())</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q06" value="D"> <span><strong>D)</strong> <code>df.withColumnRenamed("null", "0")</code></span></label>
                 </div>
             </div>
 
-            <!-- QUESTÃO 07 -->
+            <!-- QUESTÃO 07 (Médio) -->
             <div class="card question-card">
-                <div class="question-header">QUESTÃO 07</div>
+                <div class="question-header"><span>QUESTÃO 07</span></div>
                 <div class="question-text">
-                    Examine o laço de repetição <code>for</code> abaixo, projetado para emitir relatórios pares em uma impressora industrial:
-                    <pre class="code-block"><span class="code-keyword">int</span> i;
-<span class="code-keyword">for</span> (i = <span class="code-number">2</span>; i &lt;= <span class="code-number">10</span>; i += <span class="code-number">2</span>) {
-    <span class="code-func">printf</span>(<span class="code-string">"Processando lote %d\n"</span>, i);
-}</pre>
-                    Quantas vezes a mensagem <code>"Processando lote"</code> será exibida?
+                    Em uma arquitetura de cluster Apache Spark, qual é a diferença fundamental entre as responsabilidades do <strong>Driver</strong> e dos <strong>Executors</strong>?
                 </div>
                 <div class="options">
-                    <label class="option-label"><input type="radio" name="Q07" value="A" required> <span><strong>A)</strong> 10 vezes</span></label>
-                    <label class="option-label"><input type="radio" name="Q07" value="B"> <span><strong>B)</strong> 4 vezes</span></label>
-                    <label class="option-label"><input type="radio" name="Q07" value="C"> <span><strong>C)</strong> 5 vezes</span></label>
-                    <label class="option-label"><input type="radio" name="Q07" value="D"> <span><strong>D)</strong> 6 vezes</span></label>
-                    <label class="option-label"><input type="radio" name="Q07" value="E"> <span><strong>E)</strong> 2 vezes</span></label>
+                    <label class="option-label"><input type="radio" name="Q07" value="A" required> <span><strong>A)</strong> O Driver coordena a aplicação, cria a <code>SparkSession</code>, monta o DAG e distribui tarefas; os Executors executam o processamento das partições e armazenam dados em cache.</span></label>
+                    <label class="option-label"><input type="radio" name="Q07" value="B"> <span><strong>B)</strong> O Driver processa todas as partições pesadas em memória RAM, enquanto os Executors apenas exibem logs na interface web.</span></label>
+                    <label class="option-label"><input type="radio" name="Q07" value="C"> <span><strong>C)</strong> Os Executors são responsáveis por compilar o código Python em bytecode JVM, enquanto o Driver grava os arquivos Parquet no armazenamento.</span></label>
+                    <label class="option-label"><input type="radio" name="Q07" value="D"> <span><strong>D)</strong> Existe apenas um Executor por cluster e múltiplos Drivers concorrentes para cada partição do arquivo lido.</span></label>
                 </div>
             </div>
 
-            <!-- QUESTÃO 08 -->
+            <!-- QUESTÃO 08 (Fácil) -->
             <div class="card question-card">
-                <div class="question-header">QUESTÃO 08</div>
+                <div class="question-header"><span>QUESTÃO 08</span></div>
                 <div class="question-text">
-                    Analise a estrutura de repetição <code>while</code> em um algoritmo de saque bancário automático:
-                    <pre class="code-block"><span class="code-keyword">int</span> saldo = <span class="code-number">50</span>;
-<span class="code-keyword">while</span> (saldo &gt; <span class="code-number">0</span>) {
-    saldo -= <span class="code-number">15</span>;
-}</pre>
-                    Qual será o valor final da variável <code>saldo</code> após o término da execução do laço?
+                    Para permitir que analistas de negócios realizem consultas utilizando linguagem SQL padrão diretamente sobre um DataFrame PySpark (<code>df_vendas</code>) dentro da mesma sessão, qual comando deve ser executado previamente?
                 </div>
                 <div class="options">
-                    <label class="option-label"><input type="radio" name="Q08" value="A" required> <span><strong>A)</strong> 5</span></label>
-                    <label class="option-label"><input type="radio" name="Q08" value="B"> <span><strong>B)</strong> 0</span></label>
-                    <label class="option-label"><input type="radio" name="Q08" value="C"> <span><strong>C)</strong> -5</span></label>
-                    <label class="option-label"><input type="radio" name="Q08" value="D"> <span><strong>D)</strong> -10</span></label>
-                    <label class="option-label"><input type="radio" name="Q08" value="E"> <span><strong>E)</strong> 20</span></label>
+                    <label class="option-label"><input type="radio" name="Q08" value="A" required> <span><strong>A)</strong> <code>df_vendas.createOrReplaceTempView("vendas")</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q08" value="B"> <span><strong>B)</strong> <code>spark.read.sql("vendas")</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q08" value="C"> <span><strong>C)</strong> <code>df_vendas.exportToDatabase("vendas")</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q08" value="D"> <span><strong>D)</strong> <code>df_vendas.printSchema("vendas")</code></span></label>
                 </div>
             </div>
 
-            <!-- QUESTÃO 09 -->
+            <!-- QUESTÃO 09 (Médio) -->
             <div class="card question-card">
-                <div class="question-header">QUESTÃO 09</div>
+                <div class="question-header"><span>QUESTÃO 09</span></div>
                 <div class="question-text">
-                    Um drone de inspeção monitora o consumo de sua bateria (variável <code>bat</code>) durante o voo por meio de um laço de repetição <code>while</code> em C:
-                    <pre class="code-block"><span class="code-keyword">int</span> bat = <span class="code-number">30</span>;
-<span class="code-keyword">while</span> (bat &gt; <span class="code-number">0</span>) {
-    bat -= <span class="code-number">8</span>;
-}</pre>
-                    Qual será o valor exato armazenado na variável <code>bat</code> no momento em que o laço é encerrado?
+                    Considere o seguinte trecho de código PySpark utilizando <em>Window Functions</em> para calcular a receita acumulada diária (<em>Running Total</em>) de cada loja:
+                    <pre class="code-block">janela = Window.<span class="code-func">partitionBy</span>(<span class="code-string">"id_loja"</span>).<span class="code-func">orderBy</span>(<span class="code-string">"data_venda"</span>)
+df_acumulado = df_vendas.<span class="code-func">withColumn</span>(<span class="code-string">"receita_acumulada"</span>, F.<span class="code-func">sum</span>(<span class="code-string">"valor"</span>).<span class="code-func">over</span>(janela))</pre>
+                    Por que o parâmetro <code>.orderBy("data_venda")</code> dentro da definição da janela altera o comportamento da função <code>F.sum("valor")</code> em comparação a uma janela sem <code>orderBy</code>?
                 </div>
                 <div class="options">
-                    <label class="option-label"><input type="radio" name="Q09" value="A" required> <span><strong>A)</strong> 6</span></label>
-                    <label class="option-label"><input type="radio" name="Q09" value="B"> <span><strong>B)</strong> 0</span></label>
-                    <label class="option-label"><input type="radio" name="Q09" value="C"> <span><strong>C)</strong> -2</span></label>
-                    <label class="option-label"><input type="radio" name="Q09" value="D"> <span><strong>D)</strong> -6</span></label>
-                    <label class="option-label"><input type="radio" name="Q09" value="E"> <span><strong>E)</strong> 8</span></label>
+                    <label class="option-label"><input type="radio" name="Q09" value="A" required> <span><strong>A)</strong> Porque com <code>orderBy</code>, o frame padrão passa a acumular do início da partição até a linha atual (soma cumulativa), enquanto sem <code>orderBy</code> soma toda a partição.</span></label>
+                    <label class="option-label"><input type="radio" name="Q09" value="B"> <span><strong>B)</strong> Porque sem <code>orderBy</code> a função <code>F.sum()</code> retorna apenas o maior valor da loja em vez da soma.</span></label>
+                    <label class="option-label"><input type="radio" name="Q09" value="C"> <span><strong>C)</strong> Porque o <code>orderBy</code> elimina a necessidade do <code>partitionBy("id_loja")</code>, somando todas as lojas juntas.</span></label>
+                    <label class="option-label"><input type="radio" name="Q09" value="D"> <span><strong>D)</strong> Porque o <code>orderBy</code> converte automaticamente a coluna <code>valor</code> de numérica para timestamp.</span></label>
                 </div>
             </div>
 
-            <!-- QUESTÃO 10 -->
+            <!-- QUESTÃO 10 (Fácil) -->
             <div class="card question-card">
-                <div class="question-header">QUESTÃO 10</div>
+                <div class="question-header"><span>QUESTÃO 10</span></div>
                 <div class="question-text">
-                    Considere o seguinte algoritmo em C que contabiliza a quantidade de números pares dentro de um intervalo de valores:
-                    <pre class="code-block"><span class="code-keyword">int</span> i, pares = <span class="code-number">0</span>;
-<span class="code-keyword">for</span> (i = <span class="code-number">1</span>; i &lt;= <span class="code-number">6</span>; i++) {
-    <span class="code-keyword">if</span> (i % <span class="code-number">2</span> == <span class="code-number">0</span>) {
-        pares++;
-    }
-}</pre>
-                    Qual será o valor final acumulado na variável <code>pares</code> ao término do laço?
+                    Um DataFrame PySpark será reutilizado diversas vezes ao longo de um mesmo notebook para alimentar 5 relatórios diferentes após passar por transformações complexas.<br><br>
+                    Qual método permite manter esse DataFrame intermediário armazenado na memória dos executores para evitar o reprocessamento repetido de toda a árvore de transformações (DAG)?
                 </div>
                 <div class="options">
-                    <label class="option-label"><input type="radio" name="Q10" value="A" required> <span><strong>A)</strong> 2</span></label>
-                    <label class="option-label"><input type="radio" name="Q10" value="B"> <span><strong>B)</strong> 3</span></label>
-                    <label class="option-label"><input type="radio" name="Q10" value="C"> <span><strong>C)</strong> 6</span></label>
-                    <label class="option-label"><input type="radio" name="Q10" value="D"> <span><strong>D)</strong> 1</span></label>
-                    <label class="option-label"><input type="radio" name="Q10" value="E"> <span><strong>E)</strong> 0</span></label>
+                    <label class="option-label"><input type="radio" name="Q10" value="A" required> <span><strong>A)</strong> <code>df.cache()</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q10" value="B"> <span><strong>B)</strong> <code>df.explain()</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q10" value="C"> <span><strong>C)</strong> <code>df.unpersist()</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q10" value="D"> <span><strong>D)</strong> <code>df.drop()</code></span></label>
                 </div>
             </div>
 
-            <!-- ================= UNIDADE CURRICULAR: BANCO DE DADOS ================= -->
-            <div class="section-divider">UNIDADE CURRICULAR – BANCO DE DADOS (Questões 11 a 20)</div>
-
-            <!-- QUESTÃO 11 -->
+            <!-- QUESTÃO 11 (Médio) -->
             <div class="card question-card">
-                <div class="question-header">QUESTÃO 11</div>
+                <div class="question-header"><span>QUESTÃO 11</span></div>
                 <div class="question-text">
-                    No Modelo Entidade-Relacionamento (MER), o vínculo conceitual que estabelece como duas ou mais entidades se associam e interagem no mundo real (como por exemplo, <em>"Cliente REALIZA Pedido"</em>) é chamado de:
+                    Ao gravar um DataFrame particionado em um Data Lake utilizando o comando:
+                    <pre class="code-block">df_eventos.<span class="code-func">write</span>.<span class="code-func">mode</span>(<span class="code-string">"overwrite"</span>).<span class="code-func">partitionBy</span>(<span class="code-string">"ano"</span>, <span class="code-string">"mes"</span>).<span class="code-func">parquet</span>(<span class="code-string">"/datalake/eventos/"</span>)</pre>
+                    Qual benefício direto essa estrutura de diretórios particionados oferece em consultas futuras filtradas por <code>ano == 2026</code> e <code>mes == 11</code>?
                 </div>
                 <div class="options">
-                    <label class="option-label"><input type="radio" name="Q11" value="A" required> <span><strong>A)</strong> Atributo derivado</span></label>
-                    <label class="option-label"><input type="radio" name="Q11" value="B"> <span><strong>B)</strong> Chave Primária</span></label>
-                    <label class="option-label"><input type="radio" name="Q11" value="C"> <span><strong>C)</strong> Relacionamento</span></label>
-                    <label class="option-label"><input type="radio" name="Q11" value="D"> <span><strong>D)</strong> Tabela Estrutural</span></label>
-                    <label class="option-label"><input type="radio" name="Q11" value="E"> <span><strong>E)</strong> SGBD</span></label>
+                    <label class="option-label"><input type="radio" name="Q11" value="A" required> <span><strong>A)</strong> O Spark realiza <em>Partition Pruning</em>, lendo exclusivamente a subpasta <code>ano=2026/mes=11/</code> e ignorando os demais períodos.</span></label>
+                    <label class="option-label"><input type="radio" name="Q11" value="B"> <span><strong>B)</strong> O Spark compacta todos os anos e meses em um único arquivo monolítico chamado <code>part-00000.parquet</code>.</span></label>
+                    <label class="option-label"><input type="radio" name="Q11" value="C"> <span><strong>C)</strong> As colunas <code>ano</code> e <code>mes</code> são criptografadas automaticamente para impedir acesso não autorizado.</span></label>
+                    <label class="option-label"><input type="radio" name="Q11" value="D"> <span><strong>D)</strong> O modo <code>"overwrite"</code> acrescenta os novos dados ao final dos arquivos já existentes sem apagar registros antigos.</span></label>
                 </div>
             </div>
 
-            <!-- QUESTÃO 12 -->
+            <!-- QUESTÃO 12 (Fácil) -->
             <div class="card question-card">
-                <div class="question-header">QUESTÃO 12</div>
+                <div class="question-header"><span>QUESTÃO 12</span></div>
                 <div class="question-text">
-                    Durante a fase inicial de desenvolvimento de um sistema, a equipe de banco de dados elabora um Diagrama Entidade-Relacionamento (DER).<br><br>
-                    Qual é a principal finalidade dessa etapa de planejamento antes da codificação em SQL?
+                    Em Engenharia de Dados com PySpark, por que deve-se evitar o uso de <strong>UDFs (User-Defined Functions)</strong> escritas em Python puro sempre que existir uma função nativa equivalente no módulo <code>pyspark.sql.functions</code>?
                 </div>
                 <div class="options">
-                    <label class="option-label"><input type="radio" name="Q12" value="A" required> <span><strong>A)</strong> Gerar automaticamente os scripts de backup e restauração do servidor.</span></label>
-                    <label class="option-label"><input type="radio" name="Q12" value="B"> <span><strong>B)</strong> Criptografar as senhas e informações confidenciais salvas no sistema.</span></label>
-                    <label class="option-label"><input type="radio" name="Q12" value="C"> <span><strong>C)</strong> Mapear a estrutura e as regras de negócio dos dados antes de programar.</span></label>
-                    <label class="option-label"><input type="radio" name="Q12" value="D"> <span><strong>D)</strong> Otimizar a velocidade de busca de arquivos no disco rígido do servidor.</span></label>
-                    <label class="option-label"><input type="radio" name="Q12" value="E"> <span><strong>E)</strong> Testar o desempenho e a estabilidade do tráfego da rede da empresa.</span></label>
-                </div>
-            </div>
-
-            <!-- QUESTÃO 13 -->
-            <div class="card question-card">
-                <div class="question-header">QUESTÃO 13</div>
-                <div class="question-text">
-                    Em um sistema de gestão de frotas de uma empresa de transportes, estabeleceu-se a seguinte regra: <em>"Cada Motorista pode possuir apenas Uma Carteira de Habilitação (CNH), e cada CNH pertence a apenas Um Motorista"</em>.<br><br>
-                    Qual a cardinalidade deste relacionamento?
-                </div>
-                <div class="options">
-                    <label class="option-label"><input type="radio" name="Q13" value="A" required> <span><strong>A)</strong> 1:1 (Um para Um)</span></label>
-                    <label class="option-label"><input type="radio" name="Q13" value="B"> <span><strong>B)</strong> 1:N (Um para Muitos)</span></label>
-                    <label class="option-label"><input type="radio" name="Q13" value="C"> <span><strong>C)</strong> N:M (Muitos para Muitos)</span></label>
-                    <label class="option-label"><input type="radio" name="Q13" value="D"> <span><strong>D)</strong> N:1 (Muitos para Um)</span></label>
-                    <label class="option-label"><input type="radio" name="Q13" value="E"> <span><strong>E)</strong> 0:0 (Indefinida)</span></label>
-                </div>
-            </div>
-
-            <!-- QUESTÃO 14 -->
-            <div class="card question-card">
-                <div class="question-header">QUESTÃO 14</div>
-                <div class="question-text">
-                    Considere o relacionamento entre as entidades <code>Editora</code> e <code>Livro</code>, onde uma Editora pode publicar Vários Livros, mas cada Livro é publicado por apenas Uma Editora (1:N).<br><br>
-                    Ao mapear este modelo para o banco de dados relacional, como a associação deve ser implementada?
-                </div>
-                <div class="options">
-                    <label class="option-label"><input type="radio" name="Q14" value="A" required> <span><strong>A)</strong> Criando uma terceira tabela obrigatória chamada Editora_Livro.</span></label>
-                    <label class="option-label"><input type="radio" name="Q14" value="B"> <span><strong>B)</strong> Inserindo a chave primária de Livro como chave estrangeira na tabela Editora.</span></label>
-                    <label class="option-label"><input type="radio" name="Q14" value="C"> <span><strong>C)</strong> Eliminando a tabela Editora e unindo todos os campos na tabela Livro.</span></label>
-                    <label class="option-label"><input type="radio" name="Q14" value="D"> <span><strong>D)</strong> Inserindo a chave primária de Editora como chave estrangeira (FK) na tabela Livro.</span></label>
-                    <label class="option-label"><input type="radio" name="Q14" value="E"> <span><strong>E)</strong> Convertendo o campo Livro em um atributo multivalorado na Editora.</span></label>
-                </div>
-            </div>
-
-            <!-- QUESTÃO 15 -->
-            <div class="card question-card">
-                <div class="question-header">QUESTÃO 15</div>
-                <div class="question-text">
-                    O administrador de banco de dados de um hospital precisa criar uma nova base de dados estruturada no MySQL para armazenar os prontuários dos pacientes.<br><br>
-                    Qual comando SQL DDL deve ser executado?
-                </div>
-                <div class="options">
-                    <label class="option-label"><input type="radio" name="Q15" value="A" required> <span><strong>A)</strong> <code>CREATE TABLE db_hospital;</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q15" value="B"> <span><strong>B)</strong> <code>CREATE DATABASE db_hospital;</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q15" value="C"> <span><strong>C)</strong> <code>INSERT DATABASE db_hospital;</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q15" value="D"> <span><strong>D)</strong> <code>NEW SCHEMA db_hospital;</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q15" value="E"> <span><strong>E)</strong> <code>MAKE DATABASE db_hospital;</code></span></label>
-                </div>
-            </div>
-
-            <!-- QUESTÃO 16 -->
-            <div class="card question-card">
-                <div class="question-header">QUESTÃO 16</div>
-                <div class="question-text">
-                    Deseja-se criar uma tabela chamada <code>fornecedores</code> contendo o campo <code>id_forn</code> (inteiro e chave primária) e o campo <code>cnpj</code> (texto fixo de 14 caracteres).<br><br>
-                    Qual a sintaxe SQL correta?
-                </div>
-                <div class="options">
-                    <label class="option-label"><input type="radio" name="Q16" value="A" required> <span><strong>A)</strong> <code>CREATE DATABASE fornecedores (id_forn INT, cnpj TEXT);</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q16" value="B"> <span><strong>B)</strong> <code>MAKE TABLE fornecedores (id_forn KEY, cnpj VARCHAR(14));</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q16" value="C"> <span><strong>C)</strong> <code>CREATE TABLE fornecedores (id_forn INT PRIMARY KEY, cnpj CHAR(14));</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q16" value="D"> <span><strong>D)</strong> <code>ADD TABLE fornecedores (id_forn INT PRIMARY, cnpj STRING);</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q16" value="E"> <span><strong>E)</strong> <code>NEW TABLE fornecedores (id_forn INT PK, cnpj CHAR(14));</code></span></label>
-                </div>
-            </div>
-
-            <!-- QUESTÃO 17 -->
-            <div class="card question-card">
-                <div class="question-header">QUESTÃO 17</div>
-                <div class="question-text">
-                    Um analista precisa cadastrar um novo colaborador na tabela <code>funcionarios</code> contendo as colunas <code>id</code>, <code>nome</code> e <code>cargo</code>.<br><br>
-                    Qual instrução SQL DML executa esse cadastro corretamente?
-                </div>
-                <div class="options">
-                    <label class="option-label"><input type="radio" name="Q17" value="A" required> <span><strong>A)</strong> <code>ADD INTO funcionarios VALUES (101, 'Carlos Silva', 'Analista');</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q17" value="B"> <span><strong>B)</strong> <code>UPDATE funcionarios SET nome='Carlos Silva', cargo='Analista' WHERE id=101;</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q17" value="C"> <span><strong>C)</strong> <code>CREATE RECORD funcionarios (101, 'Carlos Silva', 'Analista');</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q17" value="D"> <span><strong>D)</strong> <code>SELECT INTO funcionarios VALUES (101, 'Carlos Silva', 'Analista');</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q17" value="E"> <span><strong>E)</strong> <code>INSERT INTO funcionarios (id, nome, cargo) VALUES (101, 'Carlos Silva', 'Analista');</code></span></label>
-                </div>
-            </div>
-
-            <!-- QUESTÃO 18 -->
-            <div class="card question-card">
-                <div class="question-header">QUESTÃO 18</div>
-                <div class="question-text">
-                    Qual é a principal função de uma <strong>Chave Primária (Primary Key)</strong> em uma tabela de banco de dados relacional?
-                </div>
-                <div class="options">
-                    <label class="option-label"><input type="radio" name="Q18" value="A" required> <span><strong>A)</strong> Conectar tabelas de diferentes bancos de dados externos.</span></label>
-                    <label class="option-label"><input type="radio" name="Q18" value="B"> <span><strong>B)</strong> Identificar cada registro de forma única e exclusiva, impedindo duplicidade e valores nulos.</span></label>
-                    <label class="option-label"><input type="radio" name="Q18" value="C"> <span><strong>C)</strong> Criptografar senhas de usuários do sistema.</span></label>
-                    <label class="option-label"><input type="radio" name="Q18" value="D"> <span><strong>D)</strong> Permitir que múltiplos registros possuam o mesmo código identificador.</span></label>
-                    <label class="option-label"><input type="radio" name="Q18" value="E"> <span><strong>E)</strong> Salvar automaticamente o histórico de alterações das tabelas.</span></label>
-                </div>
-            </div>
-
-            <!-- QUESTÃO 19 -->
-            <div class="card question-card">
-                <div class="question-header">QUESTÃO 19</div>
-                <div class="question-text">
-                    Qual das opções a seguir apresenta a definição tecnicamente correta sobre o conceito e a função de uma <strong>Chave Primária (Primary Key)</strong> em uma tabela de banco de dados relacional?
-                </div>
-                <div class="options">
-                    <label class="option-label"><input type="radio" name="Q19" value="A" required> <span><strong>A)</strong> É uma coluna usada para conectar tabelas de bancos externos.</span></label>
-                    <label class="option-label"><input type="radio" name="Q19" value="B"> <span><strong>B)</strong> É um campo ou conjunto de campos que identifica cada registro de forma única e exclusiva, proibindo valores duplicados e nulos.</span></label>
-                    <label class="option-label"><input type="radio" name="Q19" value="C"> <span><strong>C)</strong> É o comando SQL utilizado para criar backups no servidor.</span></label>
-                    <label class="option-label"><input type="radio" name="Q19" value="D"> <span><strong>D)</strong> É um campo que armazena obrigatoriamente senhas criptografadas.</span></label>
-                    <label class="option-label"><input type="radio" name="Q19" value="E"> <span><strong>E)</strong> É um atributo que pode conter valores repetidos para otimizar pesquisas.</span></label>
-                </div>
-            </div>
-
-            <!-- QUESTÃO 20 -->
-            <div class="card question-card">
-                <div class="question-header">QUESTÃO 20</div>
-                <div class="question-text">
-                    Para atualizar o preço de um produto específico cujo código identificador é <code>id = 3</code> para o novo valor de <code>R$ 49,90</code> na tabela <code>produtos</code>, qual comando DML em SQL deve ser utilizado?
-                </div>
-                <div class="options">
-                    <label class="option-label"><input type="radio" name="Q20" value="A" required> <span><strong>A)</strong> <code>CHANGE produtos SET preco = 49.90 WHERE id = 3;</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q20" value="B"> <span><strong>B)</strong> <code>INSERT INTO produtos SET preco = 49.90 WHERE id = 3;</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q20" value="C"> <span><strong>C)</strong> <code>MODIFY produtos SET preco = 49.90 WHERE id = 3;</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q20" value="D"> <span><strong>D)</strong> <code>UPDATE produtos SET preco = 49.90 WHERE id = 3;</code></span></label>
-                    <label class="option-label"><input type="radio" name="Q20" value="E"> <span><strong>E)</strong> <code>ALTER TABLE produtos UPDATE preco = 49.90 WHERE id = 3;</code></span></label>
+                    <label class="option-label"><input type="radio" name="Q12" value="A" required> <span><strong>A)</strong> Porque as UDFs em Python exigem serialização dos dados entre a JVM e o interpretador Python, além de serem uma "caixa-preta" para o otimizador Catalyst.</span></label>
+                    <label class="option-label"><input type="radio" name="Q12" value="B"> <span><strong>B)</strong> Porque UDFs em Python só funcionam em modo local e geram erro de sintaxe ao serem executadas em clusters distribuídos.</span></label>
+                    <label class="option-label"><input type="radio" name="Q12" value="C"> <span><strong>C)</strong> Porque as funções nativas de <code>pyspark.sql.functions</code> não suportam operações matemáticas ou manipulação de strings.</span></label>
+                    <label class="option-label"><input type="radio" name="Q12" value="D"> <span><strong>D)</strong> Porque UDFs em Python apagam automaticamente o esquema (<code>StructType</code>) do DataFrame original após a execução.</span></label>
                 </div>
             </div>
 
             <div class="card">
-                <button type="button" class="btn btn-submit" onclick="manualSubmit()">Finalizar e Enviar Avaliação para o Professor</button>
+                <p style="margin-bottom: 16px; font-size: 0.92rem; color: #475569;">
+                    Revise todas as 12 questões antes de enviar. Após o envio, suas respostas e o registro de integridade serão encaminhados diretamente ao professor.
+                </p>
+                <button type="button" class="btn btn-submit" onclick="submitExam(false)">Finalizar e Enviar Avaliação</button>
             </div>
         </form>
-
-        <!-- TELA 3: RECIBO DE CONCLUSÃO -->
-        <div id="receiptScreen" class="card hidden">
-            <h2 style="color: var(--secondary); margin-bottom: 12px;">Avaliação Encerrada e Enviada!</h2>
-            <p style="margin-bottom: 16px;">Suas respostas foram registradas e encaminhadas ao e-mail institucional do docente (<strong>gabrielmalaquias@fieg.com.br</strong>).</p>
-            
-            <div style="background: #f8fafc; padding: 16px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 20px;">
-                <p><strong>Aluno(a):</strong> <span id="recName"></span></p>
-                <p><strong>Tempo Total:</strong> <span id="recTime"></span></p>
-                <p><strong>Status de Integridade:</strong> <span id="recStatus" class="status-badge"></span></p>
-                <p style="margin-top: 8px; font-size: 0.85rem; color: #64748b;" id="recLog"></p>
-            </div>
-
-            <p style="font-size: 0.9rem; color: #475569;">Você já está liberado(a). Caso queira garantir uma cópia de segurança caso o navegador bloqueie o envio automático, clique no botão abaixo para abrir seu cliente de e-mail:</p>
-            <br>
-            <a id="mailtoFallback" href="#" class="btn" style="text-align: center; text-decoration: none;">Enviar Cópia via Aplicativo de E-mail (Backup)</a>
-        </div>
     </div>
 
-    <!-- MODAL DE PENALIDADE ANTI-COLA -->
+    <!-- MODAL DE PENALIDADE / AVISO -->
     <div id="penaltyModal" class="modal-overlay hidden">
         <div class="modal-content">
             <h2>🚨 VIOLAÇÃO DE INTEGRIDADE DETECTADA</h2>
-            <p style="margin-bottom: 16px;" id="penaltyMessage">
-                Você saiu da aba ou perdeu o foco da janela da avaliação durante a prova. Conforme as regras estabelecidas para a avaliação online, essa ação configura tentativa de consulta indevida.
+            <p style="margin-bottom: 16px;">
+                O sistema identificou que você saiu da janela/aba da avaliação durante a aplicação. Conforme as regras previamente aceitas, a prova foi encerrada automaticamente e marcada com penalidade.
             </p>
-            <p style="font-weight: bold; color: var(--danger); margin-bottom: 20px;">
-                A avaliação foi encerrada automaticamente com penalidade aplicada (Nota 0,0) e o relatório foi enviado ao Prof. Gabriel Malaquias Rodrigues.
+            <p style="font-size: 0.9rem; color: #64748b; margin-bottom: 20px;">
+                Suas respostas preenchidas até este momento e o log da ocorrência estão sendo enviados ao docente.
             </p>
-            <button type="button" class="btn" style="background: var(--danger);" onclick="closePenaltyModal()">Visualizar Comprovante de Encerramento</button>
+            <button type="button" class="btn" style="background: var(--danger);" onclick="forceSubmitNow()">Confirmar Envio de Registro</button>
         </div>
     </div>
 
     <script>
-        // ================= CONFIGURAÇÕES DA AVALIAÇÃO =================
-        const DURACAO_MINUTOS = 50;
-        const TOTAL_QUESTOES = 20;
-        const MAX_VIOLACOES = 1;
-        const DOCENTE_EMAIL = "gabrielmalaquias@fieg.com.br";
-
-        // Gabarito oficial (Q01-Q10: Lógica de Programação | Q11-Q20: Banco de Dados)
-        const GABARITO = {
+        // Gabarito Oficial (12 Questões)
+        const answerKey = {
             Q01: "A",
-            Q02: "D",
-            Q03: "C",
-            Q04: "E",
-            Q05: "B",
-            Q06: "A",
-            Q07: "C",
-            Q08: "D",
-            Q09: "C",
-            Q10: "B",
-            Q11: "C",
-            Q12: "C",
-            Q13: "A",
-            Q14: "D",
-            Q15: "B",
-            Q16: "C",
-            Q17: "E",
-            Q18: "B",
-            Q19: "B",
-            Q20: "D"
+            Q02: "A",
+            Q03: "B",
+            Q04: "B",
+            Q05: "C",
+            Q06: "B",
+            Q07: "A",
+            Q08: "A",
+            Q09: "A",
+            Q10: "A",
+            Q11: "A",
+            Q12: "A"
         };
 
-        // ================= VARIÁVEIS DE CONTROLE =================
-        let totalSeconds = DURACAO_MINUTOS * 60;
+        let examStarted = false;
+        let examFinished = false;
+        let totalSeconds = 40 * 60; // 40 minutos
+        let elapsedSeconds = 0;
         let timerInterval = null;
-        let examActive = false;
-        let examSubmitted = false;
-        let violationCount = 0;
+        let violations = 0;
         let violationLogs = [];
-        let startTime = null;
 
-        // ================= INÍCIO DA PROVA =================
         function startExam() {
-            const name = document.getElementById("studentName").value.trim();
-            const email = document.getElementById("studentEmail").value.trim();
+            const nameInput = document.getElementById("studentName").value.trim();
+            const emailInput = document.getElementById("studentEmail").value.trim();
 
-            if (!name || !email) {
-                alert("Por favor, preencha seu Nome Completo e E-mail antes de iniciar.");
+            if (!nameInput || !emailInput || !emailInput.includes("@")) {
+                alert("Por favor, preencha seu Nome Completo e um E-mail válido antes de iniciar a avaliação.");
                 return;
             }
 
-            document.getElementById("hiddenName").value = name;
-            document.getElementById("hiddenEmail").value = email;
-            document.getElementById("emailSubject").value = `Avaliação 4º Bimestre (Lógica e BD) - ${name}`;
+            document.getElementById("hiddenName").value = nameInput;
+            document.getElementById("hiddenEmail").value = emailInput;
+            document.getElementById("emailSubject").value = `Avaliação Continuada Big Data - ${nameInput}`;
 
             document.getElementById("introScreen").classList.add("hidden");
             document.getElementById("examForm").classList.remove("hidden");
 
-            examActive = true;
-            startTime = new Date();
+            examStarted = true;
             startTimer();
             activateAntiCheat();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo(0, 0);
         }
 
-        // ================= TEMPORIZADOR =================
         function startTimer() {
             const display = document.getElementById("timerDisplay");
             timerInterval = setInterval(() => {
+                if (examFinished) return;
+
                 totalSeconds--;
+                elapsedSeconds++;
 
                 const mins = Math.floor(totalSeconds / 60);
                 const secs = totalSeconds % 60;
                 display.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 
-                if (totalSeconds <= 600 && totalSeconds > 180) {
+                if (totalSeconds <= 300 && totalSeconds > 60) {
                     display.classList.add("warning");
-                } else if (totalSeconds <= 180) {
+                } else if (totalSeconds <= 60) {
                     display.classList.remove("warning");
                     display.classList.add("danger");
                 }
 
                 if (totalSeconds <= 0) {
                     clearInterval(timerInterval);
-                    finalizeExam(`TEMPO ESGOTADO (${DURACAO_MINUTOS} minutos atingidos)`);
+                    alert("O tempo máximo de 40 minutos foi atingido! Sua avaliação será enviada automaticamente.");
+                    submitExam(true);
                 }
             }, 1000);
         }
 
-        // ================= SISTEMA ANTI-COLA (ABA / FOCO) =================
         function activateAntiCheat() {
+            // Detecta troca de aba / minimização
             document.addEventListener("visibilitychange", () => {
-                if (document.hidden && examActive && !examSubmitted) {
-                    registerViolation("Troca de aba ou minimização do navegador (visibilitychange)");
+                if (document.hidden && examStarted && !examFinished) {
+                    registerViolation("Troca de aba ou minimização do navegador detectada.");
                 }
             });
 
+            // Detecta perda de foco da janela
             window.addEventListener("blur", () => {
-                if (examActive && !examSubmitted) {
-                    registerViolation("Perda de foco da janela da prova (window blur)");
+                if (examStarted && !examFinished) {
+                    registerViolation("Perda de foco da janela da avaliação (clique externo/outro app).");
                 }
             });
 
+            // Bloqueia atalhos comuns de cópia/inspeção
             document.addEventListener("keydown", (e) => {
-                if (!examActive) return;
+                if (!examStarted || examFinished) return;
                 if (
-                    (e.ctrlKey && (e.key === 'c' || e.key === 'C' || e.key === 'v' || e.key === 'V' || e.key === 'u' || e.key === 'U' || e.key === 'p' || e.key === 'P')) ||
-                    e.key === 'F12' ||
-                    (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j'))
+                    (e.ctrlKey && (e.key === 'c' || e.key === 'C' || e.key === 'u' || e.key === 'U' || e.key === 'p' || e.key === 'P')) ||
+                    e.key === 'F12'
                 ) {
                     e.preventDefault();
                 }
             });
-
-            window.onbeforeunload = function() {
-                if (examActive && !examSubmitted) {
-                    return "A prova está em andamento. Sair agora invalidará sua avaliação.";
-                }
-            };
         }
 
         function registerViolation(reason) {
-            if (!examActive || examSubmitted) return;
-
-            violationCount++;
-            const timestamp = new Date().toLocaleTimeString('pt-BR');
+            if (examFinished) return;
+            violations++;
+            const timestamp = new Date().toLocaleTimeString("pt-BR");
             violationLogs.push(`[${timestamp}] ${reason}`);
 
-            if (violationCount >= MAX_VIOLACOES) {
-                document.getElementById("penaltyModal").classList.remove("hidden");
-                finalizeExam("PENALIZADO - Saída da aba/janela durante a prova (Nota 0,0)");
+            document.getElementById("hiddenViolations").value = violations;
+            document.getElementById("hiddenLog").value = violationLogs.join(" | ");
+            document.getElementById("hiddenIntegrity").value = "FRAUDE / PENALIZADO (Saída de aba/janela detectada)";
+
+            examFinished = true;
+            clearInterval(timerInterval);
+            document.getElementById("penaltyModal").classList.remove("hidden");
+        }
+
+        function forceSubmitNow() {
+            prepareFormData(true);
+            document.getElementById("examForm").submit();
+        }
+
+        function prepareFormData(penalized) {
+            let correctCount = 0;
+            let details = [];
+
+            for (let i = 1; i <= 12; i++) {
+                const qKey = `Q${String(i).padStart(2, '0')}`;
+                const selected = document.querySelector(`input[name="${qKey}"]:checked`);
+                const studentAns = selected ? selected.value : "EM BRANCO";
+                const officialAns = answerKey[qKey];
+                const isCorrect = studentAns === officialAns;
+
+                if (isCorrect) correctCount++;
+                details.push(`${qKey}: ${studentAns} (Gabarito: ${officialAns}) [${isCorrect ? "OK" : "X"}]`);
             }
+
+            const minsSpent = Math.floor(elapsedSeconds / 60);
+            const secsSpent = elapsedSeconds % 60;
+            document.getElementById("hiddenTimeSpent").value = `${minsSpent}m ${secsSpent}s`;
+
+            // Cada questão vale 10 / 12 pontos (0.833...)
+            const rawGrade = penalized ? 0.0 : ((correctCount / 12) * 10);
+            document.getElementById("hiddenScore").value = `${correctCount} / 12`;
+            document.getElementById("hiddenGrade").value = penalized
+                ? `0.00 (Anulada por violação - Acertos brutos: ${correctCount}/12)`
+                : rawGrade.toFixed(2);
+            document.getElementById("hiddenAnswersDetail").value = details.join("\n");
         }
 
-        function closePenaltyModal() {
-            document.getElementById("penaltyModal").classList.add("hidden");
-        }
-
-        // ================= SUBMISSÃO E CÁLCULO =================
-        function manualSubmit() {
-            for (let i = 1; i <= TOTAL_QUESTOES; i++) {
-                const qName = `Q${String(i).padStart(2, '0')}`;
-                const checked = document.querySelector(`input[name="${qName}"]:checked`);
-                if (!checked) {
-                    alert(`Você ainda não respondeu a QUESTÃO ${String(i).padStart(2, '0')}. Responda todas as questões antes de finalizar.`);
-                    const firstOption = document.querySelector(`input[name="${qName}"]`);
-                    if (firstOption) {
-                        firstOption.closest('.question-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        function submitExam(autoTimeout) {
+            if (!autoTimeout) {
+                for (let i = 1; i <= 12; i++) {
+                    const qKey = `Q${String(i).padStart(2, '0')}`;
+                    const selected = document.querySelector(`input[name="${qKey}"]:checked`);
+                    if (!selected) {
+                        alert(`Por favor, responda a Questão ${String(i).padStart(2, '0')} antes de finalizar a avaliação.`);
+                        return;
                     }
+                }
+                if (!confirm("Tem certeza que deseja finalizar e enviar suas respostas?")) {
                     return;
                 }
             }
 
-            if (confirm("Tem certeza que deseja finalizar e enviar suas respostas? Não será possível alterar após o envio.")) {
-                finalizeExam("REGULAR (Concluída dentro das normas)");
-            }
-        }
-
-        function finalizeExam(statusLabel) {
-            if (examSubmitted) return;
-            examSubmitted = true;
-            examActive = false;
+            examFinished = true;
             clearInterval(timerInterval);
-            window.onbeforeunload = null;
-
-            const isPenalized = violationCount >= MAX_VIOLACOES;
-            const endTime = new Date();
-            const diffSecs = Math.floor((endTime - startTime) / 1000);
-            const minsSpent = Math.floor(diffSecs / 60);
-            const secsSpent = diffSecs % 60;
-            const timeFormatted = `${minsSpent} min e ${secsSpent} seg`;
-
-            // Coleta respostas e calcula pontuação por disciplina e total
-            let acertosLogica = 0;
-            let acertosBD = 0;
-            let resumoRespostas = "";
-
-            for (let i = 1; i <= TOTAL_QUESTOES; i++) {
-                const qName = `Q${String(i).padStart(2, '0')}`;
-                const checked = document.querySelector(`input[name="${qName}"]:checked`);
-                const resp = checked ? checked.value : "EM BRANCO";
-                const correta = GABARITO[qName];
-                const acertou = resp === correta;
-
-                if (acertou) {
-                    if (i <= 10) acertosLogica++;
-                    else acertosBD++;
-                }
-
-                resumoRespostas += `${qName}: Marcada [${resp}] | Gabarito [${correta}] -> ${acertou ? "OK" : "ERRO"}\n`;
-            }
-
-            const acertosTotais = acertosLogica + acertosBD;
-            const notaFinal = isPenalized ? "0.0 (ANULADA POR INFRAÇÃO)" : ((acertosTotais / TOTAL_QUESTOES) * 10).toFixed(2);
-
-            // Atualiza inputs ocultos do formulário
-            document.getElementById("hiddenIntegrity").value = statusLabel;
-            document.getElementById("hiddenViolations").value = violationCount;
-            document.getElementById("hiddenLog").value = violationLogs.length > 0 ? violationLogs.join(" | ") : "Nenhuma infração.";
-            document.getElementById("hiddenTimeSpent").value = timeFormatted;
-            document.getElementById("hiddenScoreLogic").value = `${acertosLogica} de 10 questões`;
-            document.getElementById("hiddenScoreDB").value = `${acertosBD} de 10 questões`;
-            document.getElementById("hiddenScore").value = `${acertosTotais} de ${TOTAL_QUESTOES} questões`;
-            document.getElementById("hiddenGrade").value = notaFinal;
-            document.getElementById("hiddenAnswersDetail").value = resumoRespostas;
-
-            // Preenche recibo visual
-            const name = document.getElementById("hiddenName").value;
-            document.getElementById("recName").textContent = name;
-            document.getElementById("recTime").textContent = timeFormatted;
-            
-            const statusBadge = document.getElementById("recStatus");
-            statusBadge.textContent = statusLabel;
-            if (isPenalized) {
-                statusBadge.classList.add("penalized");
-                document.getElementById("recLog").textContent = `Registro: ${violationLogs.join(" | ")}`;
-            }
-
-            // Configura link mailto de fallback
-            const mailBody = encodeURIComponent(
-                `RELATÓRIO DE AVALIAÇÃO - 4º BIMESTRE (DESENVOLVIMENTO DE SISTEMAS)\n` +
-                `=====================================================================\n` +
-                `Aluno: ${name}\n` +
-                `E-mail: ${document.getElementById("hiddenEmail").value}\n` +
-                `Tempo utilizado: ${timeFormatted}\n` +
-                `Status de Integridade: ${statusLabel}\n` +
-                `Ocorrências de troca de aba: ${violationCount}\n` +
-                `Log: ${violationLogs.join(" | ") || "Limpo"}\n` +
-                `Acertos Lógica de Programação: ${acertosLogica}/10\n` +
-                `Acertos Banco de Dados: ${acertosBD}/10\n` +
-                `Acertos Totais: ${acertosTotais}/${TOTAL_QUESTOES}\n` +
-                `NOTA FINAL SUGERIDA: ${notaFinal}\n\n` +
-                `DETALHAMENTO DAS RESPOSTAS:\n${resumoRespostas}`
-            );
-            document.getElementById("mailtoFallback").href = `mailto:${DOCENTE_EMAIL}?subject=${encodeURIComponent("Avaliação 4º Bimestre (Lógica e BD) - " + name)}&body=${mailBody}`;
-
-            // Envio assíncrono via Fetch para o FormSubmit
-            const form = document.getElementById("examForm");
-            const formData = new FormData(form);
-
-            fetch(form.action, {
-                method: "POST",
-                body: formData,
-                headers: {
-                    'Accept': 'application/json'
-                }
-            }).catch(err => {
-                console.warn("Envio automático em segundo plano falhou; aluno pode usar o botão mailto.", err);
-            });
-
-            // Exibe tela de conclusão
-            form.classList.add("hidden");
-            document.getElementById("receiptScreen").classList.remove("hidden");
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            prepareFormData(false);
+            document.getElementById("examForm").submit();
         }
     </script>
 </body>
